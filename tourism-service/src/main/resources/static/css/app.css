@@ -1,20 +1,62 @@
-/* Shared, lightweight, mobile-first styles for the Ampara Tourism frontend pages. */
+/*
+ * Ampara Tourism — base styles (mobile-first).
+ * Load order: app.css → redesign.css (redesign.css overrides the tokens below).
+ * Every page should still look correct if redesign.css fails to load.
+ */
+
 :root {
   --brand: #0f766e;
   --brand-dark: #0b5a54;
   --brand-light: #e6f4f2;
   --bg: #f4f7f6;
   --text: #1f2937;
-  --muted: #6b7280;
+  --muted: #4b5563;            /* was #6b7280 → 4.5:1; now 7:1 on --bg (WCAG AA/AAA) */
   --border: #e5e7eb;
+
+  --focus: var(--brand);
+  --focus-on-dark: #fff;
+
+  --font-body: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --vh: 1vh;                   /* 1dvh where supported: stable on mobile browser toolbars */
 }
+@supports (height: 1dvh) {
+  :root { --vh: 1dvh; }
+}
+
 * { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
 body {
   margin: 0;
-  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: var(--font-body);
   background: var(--bg);
   color: var(--text);
+  line-height: 1.5;
 }
+
+img, video { max-width: 100%; }
+button, input, select, textarea { font: inherit; }
+
+/* `display:flex` etc. on a class would otherwise defeat the [hidden] attribute. */
+[hidden] { display: none !important; }
+
+/* --- Accessibility helpers --- */
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.app-nav :focus-visible { outline-color: var(--focus-on-dark); }
+[tabindex="-1"]:focus { outline: none; }   /* programmatic focus targets (skip-link destination) */
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: fixed; top: 8px; left: 8px; z-index: 2000;
+  padding: 10px 14px; border-radius: 8px;
+  background: #fff; color: var(--brand-dark); font-weight: 600; text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
 
 /* --- Top nav, shared across pages --- */
 .app-nav {
@@ -34,14 +76,14 @@ body {
   padding: 6px 8px;
   border-radius: 6px;
 }
-.app-nav a:hover, .app-nav a.active { background: rgba(255,255,255,0.15); }
+.app-nav a:hover, .app-nav a.active, .app-nav a[aria-current="page"] { background: rgba(255, 255, 255, 0.15); }
 .app-nav .nav-links { display: flex; gap: 4px; flex-wrap: wrap; flex: 1; }
 .app-nav .lang-switcher { display: flex; gap: 4px; margin-left: auto; }
 
 /* --- Language switcher buttons --- */
 .lang-btn {
-  background: rgba(255,255,255,0.12);
-  border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   color: #fff;
   font-size: 12px;
   padding: 5px 9px;
@@ -69,6 +111,8 @@ h1.page-title { font-size: 20px; margin: 4px 0 16px; }
   padding: 2px 8px;
   border-radius: 10px;
 }
+
+/* --- Buttons --- */
 button.primary-btn {
   background: var(--brand);
   color: #fff;
@@ -89,13 +133,22 @@ button.ghost-btn {
   font-size: 13px;
   cursor: pointer;
 }
-input, select {
+button:disabled, [aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+
+/* --- Form controls ---
+ * Text-like controls only: the old `input { width: 100% }` stretched
+ * checkboxes and radios across the whole row. */
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"],
+          [type="file"], [type="submit"], [type="button"], [type="reset"], [type="image"]),
+select,
+textarea {
   width: 100%;
   padding: 7px 8px;
   border: 1px solid #d0d5dd;
   border-radius: 6px;
   font-size: 13px;
 }
+input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--brand); }
 
 /* --- Mobile-friendly breakpoints --- */
 @media (max-width: 640px) {
@@ -104,4 +157,11 @@ input, select {
   .app-nav .nav-links a { font-size: 12px; padding: 5px 6px; }
   .page-shell { padding: 10px; }
   h1.page-title { font-size: 17px; }
+}
+
+/* Comfortable touch targets (WCAG 2.5.8 / Apple & Material guidance ≈ 44px). */
+@media (pointer: coarse) {
+  .app-nav a, .lang-btn, button.primary-btn, button.ghost-btn { min-height: 44px; }
+  .app-nav a { display: inline-flex; align-items: center; }
+  .lang-btn { min-width: 44px; }
 }

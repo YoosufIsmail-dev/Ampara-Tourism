@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -17,6 +17,11 @@
   #loginBox { max-width: 320px; margin: 40px auto; }
   #loginBox .field { margin-bottom: 10px; }
   #loginBox label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+  
+  /* Table Styles */
+  .data-table { width:100%; text-align:left; border-collapse: collapse; margin-top: 10px; }
+  .data-table th, .data-table td { padding: 10px; border-bottom: 1px solid #eee; font-size: 13px; }
+  .data-table th { background: #f8fafc; color: #334155; font-weight: 600; }
 
   @media (max-width: 720px) {
     .chart-grid { grid-template-columns: 1fr; }
@@ -30,38 +35,77 @@
   <h1 class="page-title" data-i18n="nav.analytics">Analytics</h1>
 
   <div id="loginBox" class="card" style="display:none;">
-    <p class="muted">Admin sign-in required to view analytics.</p>
-    <div class="field"><label>Email</label><input id="loginEmail" type="email" /></div>
-    <div class="field"><label>Password</label><input id="loginPassword" type="password" /></div>
-    <button class="primary-btn" id="loginBtn" style="width:100%;">Sign in</button>
+    <p class="muted" data-i18n="analytics.signInRequired">Admin sign-in required to view analytics.</p>
+    <div class="field"><label data-i18n="analytics.email">Email</label><input id="loginEmail" type="email" /></div>
+    <div class="field"><label data-i18n="analytics.password">Password</label><input id="loginPassword" type="password" /></div>
+    <button class="primary-btn" id="loginBtn" style="width:100%;" data-i18n="analytics.signIn">Sign in</button>
     <p id="loginError" class="muted" style="color:#b91c1c;"></p>
   </div>
 
   <div id="dashboard" style="display:none;">
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <label style="font-size:12px;">Window:
+        <label style="font-size:12px;"><span data-i18n="analytics.window">Window</span>:
           <select id="windowDays" style="width:auto;display:inline-block;margin-left:6px;">
-            <option value="7">Last 7 days</option>
-            <option value="30" selected>Last 30 days</option>
-            <option value="90">Last 90 days</option>
+            <option value="7" data-i18n="analytics.last7Days">Last 7 days</option>
+            <option value="30" selected data-i18n="analytics.last30Days">Last 30 days</option>
+            <option value="90" data-i18n="analytics.last90Days">Last 90 days</option>
           </select>
         </label>
-        <button class="ghost-btn" id="logoutBtn">Sign out</button>
+        <button class="ghost-btn" id="logoutBtn" data-i18n="analytics.signOut">Sign out</button>
       </div>
     </div>
 
     <div class="stat-row">
-      <div class="stat-box"><div class="num" id="totalViews">-</div><div class="lbl">Total views</div></div>
-      <div class="stat-box"><div class="num" id="windowDaysLabel">-</div><div class="lbl">Day window</div></div>
+      <div class="stat-box"><div class="num" id="totalViews">-</div><div class="lbl" data-i18n="analytics.totalViews">Total views</div></div>
+      <div class="stat-box"><div class="num" id="windowDaysLabel">-</div><div class="lbl" data-i18n="analytics.dayWindow">Day window</div></div>
     </div>
 
     <div class="chart-grid">
-      <div class="chart-box"><h3>Top places</h3><canvas id="chartPlaces"></canvas></div>
-      <div class="chart-box"><h3>Top categories</h3><canvas id="chartCategories"></canvas></div>
-      <div class="chart-box"><h3>Top towns</h3><canvas id="chartTowns"></canvas></div>
-      <div class="chart-box"><h3>Language breakdown</h3><canvas id="chartLanguages"></canvas></div>
+      <div class="chart-box"><h3 data-i18n="analytics.topPlaces">Top places</h3><canvas id="chartPlaces"></canvas></div>
+      <div class="chart-box"><h3 data-i18n="analytics.topCategories">Top categories</h3><canvas id="chartCategories"></canvas></div>
+      <div class="chart-box"><h3 data-i18n="analytics.topTowns">Top towns</h3><canvas id="chartTowns"></canvas></div>
+      <div class="chart-box"><h3 data-i18n="analytics.languageBreakdown">Language breakdown</h3><canvas id="chartLanguages"></canvas></div>
     </div>
+
+    <!-- ✅ Recent Bookings Section (Dashboard-க்கு உள்ளே கொண்டு வரப்பட்டுள்ளது) -->
+    <div class="card" style="margin-top: 20px;">
+        <h3>🏨 Recent Hotel Bookings</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Hotel & Room</th>
+                    <th>Dates</th>
+                    <th>Guests</th>
+                    <th>Total (LKR)</th>
+                </tr>
+            </thead>
+            <tbody id="bookingsTableBody">
+                <tr><td colspan="5">Loading...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ✅ Recent Food Orders Section (Dashboard-க்கு உள்ளே கொண்டு வரப்பட்டுள்ளது) -->
+    <div class="card" style="margin-top: 20px;">
+        <h3>🍛 Recent Food Orders</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Food Item</th>
+                    <th>Qty</th>
+                    <th>Total (LKR)</th>
+                </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+                <tr><td colspan="5">Loading...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
   </div>
 </div>
 
@@ -128,8 +172,60 @@ function makeDoughnut(ctx, labels, values) {
   });
 }
 
+// ✅ Bookings மற்றும் Orders-ஐ லோட் செய்யும் ஃபங்ஷன்கள்
+async function loadBookings() {
+    try {
+        const res = await fetch('/api/bookings', { headers: { 'Authorization': 'Bearer ' + token() } });
+        const bookings = await res.json();
+        const tbody = document.getElementById('bookingsTableBody');
+        
+        if (!bookings || bookings.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5">No bookings yet.</td></tr>';
+            return;
+        }
+        
+        tbody.innerHTML = bookings.map(b => `
+            <tr>
+                <td>#${b.id}</td>
+                <td><b>${b.hotel ? b.hotel.name : 'N/A'}</b> <br><small style="color:#64748b">${b.room ? b.room.roomType : 'N/A'}</small></td>
+                <td>${b.checkIn} to ${b.checkOut}</td>
+                <td>${b.guests}</td>
+                <td>LKR ${b.totalPrice ? b.totalPrice.toLocaleString() : '0'}</td>
+            </tr>
+        `).join('');
+    } catch (e) { console.error("Error loading bookings", e); }
+}
+
+async function loadOrders() {
+    try {
+        const res = await fetch('/api/food-orders', { headers: { 'Authorization': 'Bearer ' + token() } });
+        const orders = await res.json();
+        const tbody = document.getElementById('ordersTableBody');
+        
+        if (!orders || orders.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5">No orders yet.</td></tr>';
+            return;
+        }
+        
+        tbody.innerHTML = orders.map(o => `
+            <tr>
+                <td>#${o.id}</td>
+                <td>${o.customerName}</td>
+                <td>${o.foodItem ? o.foodItem.name : 'N/A'}</td>
+                <td>${o.quantity}</td>
+                <td>LKR ${o.totalPrice ? o.totalPrice.toLocaleString() : '0'}</td>
+            </tr>
+        `).join('');
+    } catch (e) { console.error("Error loading orders", e); }
+}
+
 async function loadDashboard() {
   const days = document.getElementById('windowDays').value;
+  
+  // ✅ டாஷ்போர்டு லோட் ஆகும்போது புக்கிங் & ஆர்டர்களையும் லோட் செய்யவும்
+  loadBookings();
+  loadOrders();
+
   const res = await fetch('/api/analytics/dashboard?days=' + days, {
     headers: { Authorization: 'Bearer ' + token() }
   });
@@ -161,7 +257,9 @@ async function loadDashboard() {
 }
 
 if (token()) { showDashboard(); } else { showLogin(); }
+
 </script>
 <script src="/js/ui-enhancements.js"></script>
+<script src="/js/auth-nav.js"></script>
 </body>
 </html>

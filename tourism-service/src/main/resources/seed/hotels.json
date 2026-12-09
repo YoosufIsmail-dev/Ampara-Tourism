@@ -1,0 +1,31 @@
+[
+  {
+    "name": "Ampara Beach Resort",
+    "town": "Kalmunai",
+    "district": "Ampara",
+    "description": "A beautiful beachfront resort with modern amenities.",
+    "address": "Main Street, Kalmunai",
+    "contactNumber": "+94 77 123 4567",
+    "priceRange": "LKR 8,000 - 15,000",
+    "rating": 4.5,
+    "gallery": [
+      { "imageUrl": "/images/hotels/kalmunai-resort-1.jpg", "caption": "Resort Front View" },
+      { "imageUrl": "/images/hotels/kalmunai-resort-2.jpg", "caption": "Deluxe Room" },
+      { "imageUrl": "/images/hotels/kalmunai-resort-3.jpg", "caption": "Swimming Pool" }
+    ]
+  },
+  {
+    "name": "Arugam Bay Surf Hotel",
+    "town": "Arugam Bay",
+    "district": "Ampara",
+    "description": "Perfect spot for surfers and backpackers.",
+    "address": "Beach Road, Arugam Bay",
+    "contactNumber": "+94 76 987 6543",
+    "priceRange": "LKR 3,000 - 6,000",
+    "rating": 4.2,
+    "gallery": [
+      { "imageUrl": "/images/hotels/arugam-hotel-1.jpg", "caption": "Beach View" },
+      { "imageUrl": "/images/hotels/arugam-hotel-2.jpg", "caption": "Common Area" }
+    ]
+  }
+]

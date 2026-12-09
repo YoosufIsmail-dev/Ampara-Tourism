@@ -4,23 +4,98 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Town Tourism Dashboard</title>
 <link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 :root{--gold:#f59e0b;--card:#fff;--shadow:0 10px 30px rgba(15,118,110,.08)}
-.town-shell{max-width:1280px;margin:auto;padding:18px}.hero{background:linear-gradient(135deg,var(--brand),#134e4a 70%,#0b5a54);color:#fff;border-radius:22px;padding:28px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:'✈';position:absolute;right:28px;bottom:-16px;font-size:110px;opacity:.08}.hero h1{margin:0 0 7px;font-size:32px}.hero p{margin:0;opacity:.9}.town-select{margin-top:18px;max-width:330px;background:#fff;color:#1f2937;border:0;padding:11px 13px;border-radius:10px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.stat{background:#fff;border:1px solid var(--border);border-radius:15px;padding:16px;box-shadow:var(--shadow)}.stat b{display:block;font-size:24px;color:var(--brand)}.stat span{font-size:12px;color:var(--muted)}.section{margin:25px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:12px}.section-head h2{margin:0;font-size:21px}.section-head p{margin:0;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.item{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;box-shadow:var(--shadow)}.thumb{height:145px;border-radius:12px;background:var(--brand-light);display:flex;align-items:center;justify-content:center;font-size:48px;margin-bottom:12px;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.item h3{margin:0 0 7px;font-size:17px}.item p{font-size:13px;color:#5b6470;margin:6px 0}.tags{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.tag{font-size:11px;background:var(--brand-light);color:var(--brand-dark);padding:4px 8px;border-radius:20px}.price{font-weight:700;color:var(--brand-dark);font-size:14px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.btn{border:1px solid var(--brand);color:var(--brand);background:#fff;border-radius:8px;padding:8px 10px;font-size:12px;text-decoration:none;cursor:pointer}.btn.primary{background:var(--brand);color:#fff}.btn.gold{border-color:var(--gold);color:#9a6700}.rooms{display:none;margin-top:12px;border-top:1px solid var(--border);padding-top:12px}.room{border:1px solid var(--border);border-radius:10px;padding:10px;margin:7px 0}.room-row{display:flex;justify-content:space-between;gap:8px;align-items:center}.room small{color:var(--muted)}.empty{background:#fff;border:1px dashed #cbd5e1;padding:20px;border-radius:12px;color:var(--muted);text-align:center;grid-column:1/-1}.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:50;padding:18px;overflow:auto}.modal-box{max-width:520px;margin:5vh auto;background:#fff;border-radius:18px;padding:20px;box-shadow:0 25px 70px rgba(0,0,0,.2)}.modal-box h2{margin-top:0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{margin:9px 0}.field.full{grid-column:1/-1}.field label{display:block;font-size:12px;font-weight:600;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.type-filter{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}.type-btn{border:1px solid var(--border);background:#fff;color:#334155;border-radius:999px;padding:8px 12px;font-size:12px;cursor:pointer}.type-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}.type-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 14px}.type-card{border:1px solid var(--border);border-radius:12px;padding:12px;background:#fff}.type-card b{display:block;font-size:20px;color:var(--brand)}.type-card span{font-size:12px;color:var(--muted)}.type-label{font-size:11px;font-weight:700;padding:4px 8px;border-radius:20px}.type-cultural{background:#fef3c7;color:#92400e}.type-natural{background:#dcfce7;color:#166534}.type-other{background:#e0e7ff;color:#3730a3}.notice{padding:10px;border-radius:9px;background:var(--brand-light);color:var(--brand-dark);font-size:13px;margin:10px 0}.success{background:#ecfdf5;color:#047857}.error{background:#fef2f2;color:#b91c1c}.dashboard-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.dashboard-links a{color:#fff;border:1px solid rgba(255,255,255,.35);padding:7px 10px;border-radius:8px;text-decoration:none;font-size:12px}@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.town-shell{padding:10px}.hero{padding:20px}.hero h1{font-size:25px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
-
-.ai-plan{background:linear-gradient(135deg,#fff7ed,#ecfeff);border:1px solid #bae6fd;border-radius:18px;padding:18px;box-shadow:var(--shadow)}.ai-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.ai-form .field{margin:0}.ai-form .wide{grid-column:span 2}.ai-checks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.ai-checks label{background:#fff;border:1px solid var(--border);border-radius:999px;padding:7px 10px;font-size:12px}.ai-result{margin-top:14px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;line-height:1.65;white-space:pre-wrap}.live-badges{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.live-badge{font-size:11px;border-radius:999px;padding:5px 9px;background:#ecfdf5;color:#047857}.live-badge.off{background:#fef2f2;color:#b91c1c}@media(max-width:900px){.ai-form{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.ai-form{grid-template-columns:1fr}.ai-form .wide{grid-column:auto}}
-
-/* Per-place nearby services */
-.nearby-btn{background:linear-gradient(135deg,#0f766e,#0b5a54)!important;color:#fff!important;border-color:#0f766e!important;box-shadow:0 8px 18px rgba(15,118,110,.18)}
-.nearby-strip{margin-top:10px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,#ecfeff,#f0fdf4);border:1px solid #ccfbf1;font-size:12px;color:#0f766e}
-.nearby-modal-box{max-width:920px}
-.nearby-hero{background:linear-gradient(135deg,#0b5a54,#0f766e);color:#fff;border-radius:16px;padding:18px;margin:-2px -2px 16px}
-.nearby-hero h2{margin:0 0 5px;font-size:24px}.nearby-hero p{margin:0;opacity:.9;font-size:13px}
-.nearby-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.nearby-panel{border:1px solid var(--border);border-radius:16px;padding:14px;background:#fff}.nearby-panel h3{margin:0 0 10px;font-size:16px}.nearby-card{border:1px solid #e2e8f0;border-radius:13px;padding:12px;margin:9px 0;background:#fff;transition:.2s}.nearby-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,118,110,.09)}.nearby-card-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.distance-badge{font-size:11px;font-weight:700;padding:5px 8px;border-radius:999px;background:#ecfdf5;color:#047857;white-space:nowrap}.nearby-card h4{margin:0 0 4px;font-size:14px}.nearby-meta{font-size:12px;color:var(--muted);margin:4px 0}.nearby-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.nearby-room{background:#f8fafc;border-radius:9px;padding:8px;margin-top:7px;font-size:11px}.nearby-empty{padding:18px;text-align:center;color:var(--muted);background:#f8fafc;border-radius:12px;font-size:12px}.nearby-loading{text-align:center;padding:30px;color:var(--muted)}
-@media(max-width:700px){.nearby-grid{grid-template-columns:1fr}.nearby-modal-box{padding:14px}.nearby-card-head{flex-direction:column}.distance-badge{align-self:flex-start}}
+.town-shell{max-width:1280px;margin:auto;padding:18px}
+.brand::before, .brand::after, #app-nav::before, #app-nav::after, .nav-links::before, .nav-links::after { content: none !important; display: none !important; }
+.hero { position: relative; color: #fff !important; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); min-height: 450px; display: flex; flex-direction: column; justify-content: center; padding: 40px 32px; background-color: #0b5a54; margin-bottom: 20px; }
+.hero-bg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 0; overflow: hidden; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.8s ease-in-out; opacity: 1; }
+.hero-bg::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 100%); }
+.hero-content { position: relative; z-index: 1; max-width: 650px; }
+@keyframes slideUpFade { 0% { opacity: 0; transform: translateY(30px); } 100% { opacity: 1; transform: translateY(0); } }
+.animate-text { animation: slideUpFade 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; opacity: 0; }
+.delay-1 { animation-delay: 0.1s; } .delay-2 { animation-delay: 0.2s; } .delay-3 { animation-delay: 0.3s; } .delay-4 { animation-delay: 0.4s; } .delay-5 { animation-delay: 0.5s; }
+.hero-logo-text { font-size: 26px; font-weight: bold; font-family: 'Georgia', serif; margin-bottom: 2px; }
+.hero-tagline { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.9; margin-bottom: 25px; }
+.hero h1 { margin: 0 0 12px; font-size: 44px; font-weight: 800; line-height: 1.1; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+.hero h1 span { color: #facc15; font-family: 'Brush Script MT', cursive; font-size: 58px; display: inline-block; margin-top: 5px;}
+.hero p { margin: 0 0 25px; font-size: 16px; opacity: 0.95; line-height: 1.5; }
+.hero-location { display: inline-flex; align-items: center; gap: 6px; background: rgba(15, 118, 110, 0.8); padding: 8px 18px; border-radius: 30px; font-size: 14px; font-weight: 600; backdrop-filter: blur(5px); width: fit-content; margin-bottom: 25px;}
+.town-select{background:#fff; color:#1f2937; border:0; padding:12px 16px; border-radius:10px; font-weight: bold; font-size: 15px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 330px;}
+.dashboard-links{display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;}
+.dashboard-links a{color:#fff; border:1px solid rgba(255,255,255,0.4); padding:8px 14px; border-radius:8px; text-decoration:none; font-size:13px; background: rgba(255,255,255,0.1); backdrop-filter: blur(4px); transition: 0.2s;}
+.dashboard-links a:hover{background: rgba(255,255,255,0.3);}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.stat{background:#fff;border:1px solid #e2e8f0;border-radius:15px;padding:16px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:24px;color:#0f766e;margin-bottom:5px}
+.stat span{font-size:13px;color:#64748b;font-weight:500}
+.section{margin:35px 0}
+.section-head{margin-bottom:15px}
+.section-head h2{margin:0 0 5px;font-size:24px;color:#1e293b}
+.section-head p{margin:0;color:#64748b;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.item{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:15px;box-shadow:var(--shadow);display:flex;flex-direction:column;}
+.thumb{height:180px;border-radius:12px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-size:48px;margin-bottom:15px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.item h3{margin:0 0 8px;font-size:18px;color:#1e293b}
+.item p{font-size:13px;color:#475569;margin:6px 0;line-height:1.5}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tag{font-size:11px;background:#f1f5f9;color:#334155;padding:4px 10px;border-radius:20px;font-weight:600}
+.type-cultural{background:#fef3c7;color:#92400e}
+.type-natural{background:#dcfce7;color:#166534}
+.type-other{background:#e0e7ff;color:#3730a3}
+.price{font-weight:700;color:#0f766e;font-size:15px;margin-top:auto;}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.btn{border:1px solid #0f766e;color:#0f766e;background:#fff;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:#f0fdfa}
+.btn.primary{background:#0f766e;color:#fff}
+.btn.primary:hover{background:#115e59}
+.type-filter{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.type-btn{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer}
+.type-btn.active{background:#0f766e;color:#fff;border-color:#0f766e}
+.type-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:15px 0}
+.type-card{border:1px solid #e2e8f0;border-radius:12px;padding:15px;background:#fff;box-shadow:var(--shadow)}
+.type-card b{display:block;font-size:22px;color:#0f766e;margin-bottom:5px}
+.type-card span{font-size:13px;color:#64748b;font-weight:500}
+.empty{background:#fff;border:1px dashed #cbd5e1;padding:30px;border-radius:12px;color:#64748b;text-align:center;grid-column:1/-1}
+.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:50;padding:18px;overflow:auto}
+.modal-box{max-width:520px;margin:5vh auto;background:#fff;border-radius:18px;padding:20px;box-shadow:0 25px 70px rgba(0,0,0,.2)}
+.modal-box h2{margin-top:0;color:#1e293b;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{margin:9px 0}
+.field.full{grid-column:1/-1}
+.field label{display:block;font-size:12px;font-weight:600;margin-bottom:5px;color:#334155;}
+.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
+.notice{padding:10px;border-radius:9px;background:#f0fdfa;color:#0f766e;font-size:13px;margin:10px 0}
+.success{background:#ecfdf5;color:#047857}
+.error{background:#fef2f2;color:#b91c1c}
+.room-card{border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin:10px 0;background:#f8fafc;}
+.ai-plan{background:linear-gradient(135deg,#fff7ed,#ecfeff);border:1px solid #bae6fd;border-radius:18px;padding:18px;box-shadow:var(--shadow);margin-bottom:20px;}
+.ai-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:15px;}
+.ai-form .field{margin:0}
+.ai-form .wide{grid-column:span 2}
+.ai-checks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.ai-checks label{background:#fff;border:1px solid #cbd5e1;border-radius:999px;padding:7px 10px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:5px;}
+.ai-result{margin-top:14px;background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:16px;line-height:1.65;white-space:pre-wrap;font-size:14px;}
+.live-badges{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.live-badge{font-size:11px;border-radius:999px;padding:5px 9px;background:#ecfdf5;color:#047857;font-weight:600;}
+.live-badge.off{background:#fef2f2;color:#b91c1c}
+.source-links { display:flex; gap:10px; margin-top:10px; }
+.source-links a { font-size:12px; padding:6px 10px; border-radius:6px; background:#fff; border:1px solid #cbd5e1; color:#334155; text-decoration:none; font-weight:600; }
+.site-footer { background-color: #0b5a54; color: #fff; padding: 40px 20px 20px; margin-top: 50px; border-radius: 22px 22px 0 0; }
+.footer-container { max-width: 1280px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 30px; }
+.footer-col h3 { color: #facc15; margin-bottom: 15px; font-size: 18px; }
+.footer-col p { font-size: 14px; margin: 8px 0; opacity: 0.8; line-height: 1.6; }
+.social-links { display: flex; gap: 15px; margin-top: 10px; }
+.social-links a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: rgba(255,255,255,0.1); color: #fff; border-radius: 50%; text-decoration: none; transition: 0.3s; font-size: 18px; }
+.social-links a:hover { background: #facc15; color: #0b5a54; transform: translateY(-3px); }
+.footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 12px; opacity: 0.7; }
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}.hero h1 {font-size: 32px;} .hero h1 span {font-size: 42px;} .ai-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.town-shell{padding:10px}.hero{padding:20px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.ai-form{grid-template-columns:1fr}.ai-form .wide{grid-column:auto}}
 </style>
-<link rel="stylesheet" href="/assets/meteo-weather.css">
-<script defer src="/assets/meteo-weather.js"></script>
 <link rel="stylesheet" href="/assets/weather-adaptive-trip.css">
 <script defer src="/assets/weather-adaptive-trip.js"></script>
 <script defer src="/assets/external-data-client.js"></script>
@@ -29,184 +104,736 @@
 <body>
 <nav class="app-nav" id="app-nav"></nav>
 <main class="town-shell">
+
 <section class="hero">
-<h1 id="townTitle">Pottuvil Tourism Dashboard</h1>
-<p id="townSubtitle">Tourist places, hotels, rooms, food and bookings — all in one place.</p>
-<select id="townSelect" class="town-select"></select>
-<div class="dashboard-links"><a href="#placesSection">🏝️ Places</a><a href="#hotelsSection">🏨 Hotels & Rooms</a><a href="#foodsSection">🍛 Food</a><a href="/map.html">🗺️ Full Map</a><a href="/auth.html">👤 Login / Register</a></div>
+    <div class="hero-bg">
+        <img id="heroImage" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2073&auto=format&fit=crop" alt="Town Background">
+    </div>
+    <div class="hero-content">
+        <div class="hero-logo-text animate-text delay-1" id="heroLogoText">Ampara Tourism</div>
+        <div class="hero-tagline animate-text delay-2" id="heroTagline">Explore • Experience • Enjoy</div>
+        <h1 id="townTitle" class="animate-text delay-3"><span id="heroTitlePrefix">Discover the Beauty of</span> <br><span id="heroTownName">Ampara</span></h1>
+        <p id="townSubtitle" class="animate-text delay-4">Pristine beaches, rich culture, amazing wildlife and unforgettable experiences.</p>
+        <div class="hero-location animate-text delay-4" id="heroLocation">📍 Ampara Town</div>
+        <div class="animate-text delay-5">
+            <select id="townSelect" class="town-select"></select>
+        </div>
+        <div class="dashboard-links animate-text delay-5">
+            <a href="#placesSection" id="linkPlaces">🏝️ Places</a>
+            <a href="#hotelsSection" id="linkHotels">🏨 Hotels & Rooms</a>
+            <a href="#foodsSection" id="linkFoods">🍛 Food</a>
+            <a href="#facilitiesSection" id="linkFacilities">🏦 Facilities</a>
+            <a href="/map.html" id="linkMap">🗺️ Full Map</a>
+        </div>
+    </div>
 </section>
-<div class="stats"><div class="stat"><b id="placeCount">0</b><span>Tourist Places</span></div><div class="stat"><b id="hotelCount">0</b><span>Hotels</span></div><div class="stat"><b id="roomCount">0</b><span>Rooms</span></div><div class="stat"><b id="foodCount">0</b><span>Food Items</span></div></div>
 
-<section class="section" id="busLiveSection"><div class="ai-plan"><div class="section-head"><div><h2>🚌 Bus Timetables — Multi-source Schedule</h2><p>BusTimetable.lk + TimeKeeper.lk published schedules. These are scheduled timetables, not live GPS bus availability.</p></div><div class="source-links"><a class="btn secondary" href="https://bustimetable.lk/makumbura-highway-bus-time-table/" target="_blank" rel="noopener">BusTimetable.lk</a><a class="btn secondary" href="https://www.timekeeper.lk/" target="_blank" rel="noopener">TimeKeeper.lk</a></div></div><form id="busLiveForm" class="ai-form"><div class="field"><label>From</label><input id="busOrigin" placeholder="Makumbura"></div><div class="field"><label>To</label><input id="busDestination" placeholder="Pottuvil"></div><div class="field"><button class="btn primary" type="submit">🔎 Check timetable</button></div></form><div id="busLiveStatus" class="live-badges"></div><div id="busLiveResults" class="card-grid"></div></div></section><section class="section" id="aiPlanSection"><div class="ai-plan"><div class="section-head"><div><h2>🤖 AI Trip Planner — Live Data</h2><p>Uses your preferences plus live weather, place status/opening hours and route/transit data when configured and available.</p></div></div><form id="aiPlanForm" class="ai-form"><div class="field"><label>Start date</label><input id="aiDate" type="date"></div><div class="field"><label>Days</label><input id="aiDays" type="number" min="1" max="14" value="2"></div><div class="field"><label>Travelers</label><input id="aiTravelers" type="number" min="1" max="30" value="2"></div><div class="field"><label>Budget</label><select id="aiBudget"><option>Low</option><option selected>Medium</option><option>Luxury</option></select></div><div class="field wide"><label>Starting point</label><input id="aiOrigin" placeholder="Hotel, bus stand, airport, or area"></div><div class="field wide"><label>Destination / return point</label><input id="aiDestination" placeholder="Optional"></div><div class="field"><label>Transport</label><select id="aiTransport"><option>CAR</option><option>BUS</option><option>TRANSIT</option><option>WALK</option></select></div><div class="field"><label>Food</label><select id="aiFood"><option>Any</option><option>Vegetarian</option><option>Local Sri Lankan</option><option>Halal</option></select></div><div class="field wide"><label>Anything else?</label><input id="aiMessage" placeholder="Example: avoid long walks, family friendly, beach at sunset"></div><div class="field wide"><label>Interests</label><div class="ai-checks"><label><input type="checkbox" name="aiInterest" value="Cultural"> Cultural</label><label><input type="checkbox" name="aiInterest" value="Natural"> Natural</label><label><input type="checkbox" name="aiInterest" value="Beach"> Beach</label><label><input type="checkbox" name="aiInterest" value="Historical"> Historical</label><label><input type="checkbox" name="aiInterest" value="Adventure"> Adventure</label><label><input type="checkbox" name="aiInterest" value="Religious"> Religious</label><label><input type="checkbox" name="aiInterest" value="Wildlife"> Wildlife</label><label><input type="checkbox" name="aiInterest" value="Food"> Food</label></div></div><div class="field"><button class="btn primary" type="submit">✨ Create Live AI Trip Plan</button></div></form><div id="aiLiveBadges" class="live-badges"></div><div id="aiResult" class="ai-result" style="display:none"></div></div></section>
-<section class="section" id="placesSection"><div class="section-head"><div><h2>🏝️ Tourist Places by Type</h2><p>Every attraction is identified as Cultural, Natural or Other for this area.</p></div></div>
-<div class="type-summary"><div class="type-card"><b id="culturalCount">0</b><span>🏛️ Cultural Tourist Places</span></div><div class="type-card"><b id="naturalCount">0</b><span>🌿 Natural Tourist Places</span></div><div class="type-card"><b id="otherCount">0</b><span>📍 Other Tourist Places</span></div></div>
-<div class="type-filter"><button class="type-btn active" data-type="ALL">All</button><button class="type-btn" data-type="CULTURAL">🏛️ Cultural</button><button class="type-btn" data-type="NATURAL">🌿 Natural</button><button class="type-btn" data-type="OTHER">📍 Other</button></div>
-<div id="places" class="grid"></div></section>
-<section class="section" id="hotelsSection"><div class="section-head"><div><h2>🏨 Hotels & Rooms</h2><p>Compare hotels, view rooms and book your stay.</p></div></div><div id="hotels" class="grid"></div></section>
-<section class="section" id="foodsSection"><div class="section-head"><div><h2>🍛 Food & Local Dishes</h2><p>Choose a local dish and place an order.</p></div></div><div id="foods" class="grid"></div></section>
+<div class="stats">
+<div class="stat"><b id="placeCount">0</b><span id="lblPlaces">Tourist Places</span></div>
+<div class="stat"><b id="hotelCount">0</b><span id="lblHotels">Hotels</span></div>
+<div class="stat"><b id="roomCount">0</b><span id="lblRooms">Rooms</span></div>
+<div class="stat"><b id="foodCount">0</b><span id="lblFoods">Food Items</span></div>
+</div>
 
-<section class="weather-card" aria-label="Official Sri Lanka weather"><div data-meteo-weather></div></section>
+<section class="section" id="busLiveSection">
+<div class="ai-plan">
+    <div class="section-head" style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap;">
+        <div>
+            <h2 data-i18n="town.bus.title">🚌 Bus Timetables</h2>
+            <p data-i18n="town.bus.subtitle">BusTimetable.lk + TimeKeeper.lk published schedules.</p>
+        </div>
+        <div class="source-links">
+            <a href="https://bustimetable.lk/" target="_blank" rel="noopener">BusTimetable.lk</a>
+            <a href="https://www.timekeeper.lk/" target="_blank" rel="noopener">TimeKeeper.lk</a>
+        </div>
+    </div>
+    <form id="busLiveForm" class="ai-form">
+        <div class="field"><label data-i18n="town.bus.from">From</label><input id="busOrigin" data-i18n-placeholder="town.bus.origin.placeholder" placeholder="Makumbura"></div>
+        <div class="field"><label data-i18n="town.bus.to">To</label><input id="busDestination" data-i18n-placeholder="town.bus.destination.placeholder" placeholder="Pottuvil"></div>
+        <div class="field" style="display:flex; align-items:flex-end;"><button class="btn primary" type="submit" style="width:100%;" data-i18n="town.bus.check">🔎 Check timetable</button></div>
+    </form>
+    <div id="busLiveStatus" class="live-badges"></div>
+    <div id="busLiveResults" class="grid" style="grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));"></div>
+</div>
+</section>
+
+<section class="section" id="aiPlanSection">
+<div class="ai-plan">
+    <div class="section-head">
+        <h2 data-i18n="town.ai.title">🤖 AI Trip Planner</h2>
+        <p data-i18n="town.ai.subtitle">Uses your preferences plus live weather and route data.</p>
+    </div>
+    <form id="aiPlanForm" class="ai-form">
+        <div class="field"><label data-i18n="town.ai.startDate">Start date</label><input id="aiDate" type="date"></div>
+        <div class="field"><label data-i18n="town.ai.days">Days</label><input id="aiDays" type="number" min="1" max="14" value="2"></div>
+        <div class="field"><label data-i18n="town.ai.travelers">Travelers</label><input id="aiTravelers" type="number" min="1" max="30" value="2"></div>
+        <div class="field"><label data-i18n="town.ai.budget">Budget</label>
+            <select id="aiBudget">
+                <option value="Low" data-i18n="town.ai.budget.low">Low</option>
+                <option value="Medium" selected data-i18n="town.ai.budget.medium">Medium</option>
+                <option value="Luxury" data-i18n="town.ai.budget.luxury">Luxury</option>
+            </select>
+        </div>
+        <div class="field wide"><label data-i18n="town.ai.startingPoint">Starting point</label><input id="aiOrigin" data-i18n-placeholder="town.ai.origin.placeholder" placeholder="Hotel, bus stand, airport"></div>
+        <div class="field wide"><label data-i18n="town.ai.destination">Destination</label><input id="aiDestination" data-i18n-placeholder="town.ai.destination.placeholder" placeholder="Optional"></div>
+        
+        <!-- ⭐ இங்கே தான் TRANSPORT OPTIONS மாற்றப்பட்டுள்ளன -->
+        <div class="field"><label data-i18n="town.ai.transport">Transport</label>
+            <select id="aiTransport">
+                <option value="MOTOR BICYCLE" data-i18n="town.ai.transport.motorBicycle">MOTOR BICYCLE</option>
+                <option value="THREE-WHEELED VEHICLE" data-i18n="town.ai.transport.threeWheel">THREE-WHEELED VEHICLE</option>
+                <option value="CAR" data-i18n="town.ai.transport.car">CAR</option>
+                <option value="BUS" data-i18n="town.ai.transport.bus">BUS</option>
+                <option value="TRANSIT" data-i18n="town.ai.transport.transit">TRANSIT</option>
+                <option value="WALK" data-i18n="town.ai.transport.walk">WALK</option>
+            </select>
+        </div>
+        
+        <div class="field"><label data-i18n="town.ai.food">Food</label>
+            <select id="aiFood">
+                <option value="Any" data-i18n="town.ai.food.any">Any</option>
+                <option value="Vegetarian" data-i18n="town.ai.food.vegetarian">Vegetarian</option>
+                <option value="Local Sri Lankan" data-i18n="town.ai.food.local">Local Sri Lankan</option>
+                <option value="Halal" data-i18n="town.ai.food.halal">Halal</option>
+            </select>
+        </div>
+        <div class="field wide"><label data-i18n="town.ai.anythingElse">Anything else?</label><input id="aiMessage" data-i18n-placeholder="town.ai.message.placeholder" placeholder="Example: avoid long walks, family friendly"></div>
+        <div class="field wide">
+            <label data-i18n="town.ai.interests">Interests</label>
+            <div class="ai-checks">
+                <label><input type="checkbox" name="aiInterest" value="Cultural"> <span data-i18n="town.ai.interest.cultural">Cultural</span></label>
+                <label><input type="checkbox" name="aiInterest" value="Natural"> <span data-i18n="town.ai.interest.natural">Natural</span></label>
+                <label><input type="checkbox" name="aiInterest" value="Beach"> <span data-i18n="town.ai.interest.beach">Beach</span></label>
+                <label><input type="checkbox" name="aiInterest" value="Historical"> <span data-i18n="town.ai.interest.historical">Historical</span></label>
+                <label><input type="checkbox" name="aiInterest" value="Wildlife"> <span data-i18n="town.ai.interest.wildlife">Wildlife</span></label>
+                <label><input type="checkbox" name="aiInterest" value="Food"> <span data-i18n="town.ai.interest.food">Food</span></label>
+            </div>
+        </div>
+        <div class="field"><button class="btn primary" type="submit" style="width:100%;" data-i18n="town.ai.createPlan">✨ Create Plan</button></div>
+    </form>
+    <div id="aiLiveBadges" class="live-badges"></div>
+    <div id="aiResult" class="ai-result" style="display:none"></div>
+</div>
+</section>
+
+<section class="section" id="placesSection">
+<div class="section-head">
+    <h2 id="placesTitle">🏝️ Tourist Places by Type</h2>
+    <p id="placesSub">Every attraction is identified as Cultural, Natural or Other for this area.</p>
+</div>
+<div class="type-summary">
+    <div class="type-card"><b id="culturalCount">0</b><span id="lblCultural">🏛️ Cultural Tourist Places</span></div>
+    <div class="type-card"><b id="naturalCount">0</b><span id="lblNatural">🌿 Natural Tourist Places</span></div>
+    <div class="type-card"><b id="otherCount">0</b><span id="lblOther">📍 Other Tourist Places</span></div>
+</div>
+<div class="type-filter">
+    <button class="type-btn active" data-type="ALL" id="btnAll">All</button>
+    <button class="type-btn" data-type="CULTURAL" id="btnCultural">🏛️ Cultural</button>
+    <button class="type-btn" data-type="NATURAL" id="btnNatural">🌿 Natural</button>
+    <button class="type-btn" data-type="OTHER" id="btnOther">📍 Other</button>
+</div>
+<div id="places" class="grid"></div>
+</section>
+
+<section class="section" id="hotelsSection">
+<div class="section-head"><h2 id="hotelsTitle">🏨 Hotels & Rooms</h2><p id="hotelsSub">Compare hotels, view rooms and book your stay.</p></div>
+<div id="hotels" class="grid"></div>
+</section>
+
+<section class="section" id="foodsSection">
+<div class="section-head"><h2 id="foodsTitle">🍛 Food & Local Dishes</h2><p id="foodsSub">Choose a local dish and place an order.</p></div>
+<div id="foods" class="grid"></div>
+</section>
+
+<section class="section" id="facilitiesSection">
+<div class="section-head"><h2 id="facilitiesTitle">🏦 Essential Facilities</h2><p id="facilitiesSub">Banks, ATMs, Hospitals, Bus Stations, Post Offices and Fuel Stations nearby.</p></div>
+<div id="facilities" class="grid"></div>
+</section>
+
+<section class="weather-card" aria-label="Official Sri Lanka weather" style="margin-top:30px;">
+    <div id="weatherContainer"></div>
+</section>
+
 </main>
 
-<div id="nearbyModal" class="modal" aria-hidden="true"><div class="modal-box nearby-modal-box"><div id="nearbyContent"><div class="nearby-loading">Loading nearby hotels, rooms and restaurants…</div></div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal('nearbyModal')">Close</button></div></div></div>
-<div id="bookingModal" class="modal"><div class="modal-box"><h2>🏨 Book Hotel Room</h2><div id="bookingNotice" class="notice">Login is required for hotel booking.</div><form id="bookingForm"><input type="hidden" id="bookingHotelId"><div class="field"><label>Hotel</label><input id="bookingHotelName" readonly></div><div class="form-grid"><div class="field"><label>Room</label><select id="bookingRoomId" required></select></div><div class="field"><label>Guests</label><input id="bookingGuests" type="number" min="1" value="2" required></div><div class="field"><label>Check-in</label><input id="checkIn" type="date" required></div><div class="field"><label>Check-out</label><input id="checkOut" type="date" required></div></div><div id="bookingResult"></div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal('bookingModal')">Cancel</button><button class="btn primary" type="submit">Confirm Booking</button></div></form></div></div>
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-col">
+            <h3>🌴 Ampara Tourism</h3>
+            <p>Discover the beauty of Ampara. Pristine beaches, rich culture, amazing wildlife, and unforgettable experiences await you.</p>
+        </div>
+        <div class="footer-col">
+            <h3>Contact Us</h3>
+            <p><i class="fas fa-map-marker-alt"></i> Ampara District, Eastern Province, Sri Lanka.</p>
+            <p><i class="fas fa-phone"></i> +94 63 222 2222</p>
+            <p><i class="fas fa-envelope"></i> info@amparatourism.lk</p>
+        </div>
+        <div class="footer-col">
+            <h3>Follow Us</h3>
+            <p>Stay connected with us on social media for the latest updates.</p>
+            <div class="social-links">
+                <a href="https://facebook.com" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://instagram.com" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://youtube.com" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://twitter.com" target="_blank" title="Twitter / X"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Ampara Tourism. All Rights Reserved. Designed for Tourism Promotion.</p>
+    </div>
+</footer>
 
-<div id="foodModal" class="modal"><div class="modal-box"><h2>🍛 Order Food</h2><div id="foodOrderResult"></div><form id="foodForm"><input type="hidden" id="foodId"><div class="field"><label>Food Item</label><input id="foodName" readonly></div><div class="form-grid"><div class="field"><label>Your Name</label><input id="customerName" required></div><div class="field"><label>Phone</label><input id="customerPhone" required></div><div class="field"><label>Quantity</label><input id="foodQty" type="number" min="1" value="1" required></div><div class="field"><label>Delivery / Pickup</label><input id="foodAddress" placeholder="Address or pickup point"></div></div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal('foodModal')">Cancel</button><button class="btn primary" type="submit">Place Food Order</button></div></form></div></div>
+<div id="bookingModal" class="modal">
+    <div class="modal-box">
+        <h2>🏨 Book Hotel Room</h2>
+        <div id="bookingNotice" class="notice">Login is required for hotel booking.</div>
+        <form id="bookingForm">
+            <input type="hidden" id="bookingHotelId">
+            <div class="field"><label>Hotel</label><input id="bookingHotelName" readonly></div>
+            <div class="form-grid">
+                <div class="field"><label>Room</label><select id="bookingRoomId" required></select></div>
+                <div class="field"><label>Guests</label><input id="bookingGuests" type="number" min="1" value="2" required></div>
+                <div class="field"><label>Check-in</label><input id="checkIn" type="date" required></div>
+                <div class="field"><label>Check-out</label><input id="checkOut" type="date" required></div>
+            </div>
+            <div id="bookingResult"></div>
+            <div class="modal-actions">
+                <button type="button" class="btn" onclick="document.getElementById('bookingModal').style.display='none'">Cancel</button>
+                <button class="btn primary" type="submit">Confirm Booking</button>
+            </div>
+        </form>
+    </div>
+</div>
 
-<script src="/js/common.js"></script>
+<div id="foodModal" class="modal">
+    <div class="modal-box">
+        <h2>🍛 Order Food</h2>
+        <div id="foodOrderResult"></div>
+        <form id="foodForm">
+            <input type="hidden" id="foodId">
+            <div class="field"><label>Food Item</label><input id="foodName" readonly></div>
+            <div class="form-grid">
+                <div class="field"><label>Your Name</label><input id="customerName" required></div>
+                <div class="field"><label>Phone</label><input id="customerPhone" required></div>
+                <div class="field"><label>Quantity</label><input id="foodQty" type="number" min="1" value="1" required></div>
+                <div class="field"><label>Delivery / Pickup</label><input id="foodAddress" placeholder="Address or pickup point"></div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn" onclick="document.getElementById('foodModal').style.display='none'">Cancel</button>
+                <button class="btn primary" type="submit">Place Food Order</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/js/common.js?v=1000"></script>
 <script>
-AmparaCommon.renderNav('/town.html');
-const params=new URLSearchParams(location.search); let town=params.get('town')||'Pottuvil';
+if(window.AmparaCommon && window.AmparaCommon.renderNav) AmparaCommon.renderNav('/town.html');
+
+const params=new URLSearchParams(location.search); let town=params.get('town')||'Ampara Town';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=v=>v==null?'Price on request':'LKR '+Number(v).toLocaleString()+' / night';
 const foodMoney=v=>v==null?'Ask outlet':'LKR '+Number(v).toLocaleString();
 const img=(url,emoji)=>url?`<div class="thumb"><img src="${esc(url)}" alt=""></div>`:`<div class="thumb">${emoji}</div>`;
 const token=()=>localStorage.getItem('token')||localStorage.getItem('authToken')||localStorage.getItem('touristToken')||'';
-let pagePlaces=[], pageHotels=[], pageFoods=[];
-let nearbyHotelsById=new Map(), nearbyFoodsById=new Map();
-const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);document.getElementById('aiDate').value=tomorrow.toISOString().slice(0,10);
-function openModal(id){document.getElementById(id).style.display='block'} function closeModal(id){document.getElementById(id).style.display='none'}
-window.onclick=e=>{if(e.target.classList.contains('modal'))e.target.style.display='none'};
+const currentLang = localStorage.getItem('lang') || 'en';
+console.log('🌐 town.html loaded — lang:', currentLang);
+
+// ============================================================
+// ⭐ Analytics Tracking Function Added Here
+// ============================================================
+function trackView(placeId) {
+    fetch('/api/analytics/view', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            placeId: placeId,
+            language: currentLang,
+            source: "town_page"
+        })
+    }).then(res => console.log("View tracked successfully for place:", placeId))
+      .catch(err => console.log("Tracking failed", err));
+}
+
+// ============================================================
+// ⭐ UI Translation Map
+// ============================================================
+const uiText = {
+    en: {
+        heroLogo: 'Ampara Tourism', heroTagline: 'Explore • Experience • Enjoy',
+        heroPrefix: 'Discover the Beauty of',
+        heroSubtitle: 'Pristine beaches, rich culture, amazing wildlife and unforgettable experiences.',
+        linkPlaces: '🏝️ Places', linkHotels: '🏨 Hotels & Rooms', linkFoods: '🍛 Food', linkFacilities: '🏦 Facilities', linkMap: '🗺️ Full Map',
+        lblPlaces: 'Tourist Places', lblHotels: 'Hotels', lblRooms: 'Rooms', lblFoods: 'Food Items',
+        placesTitle: '🏝️ Tourist Places by Type', placesSub: 'Every attraction is identified as Cultural, Natural or Other for this area.',
+        hotelsTitle: '🏨 Hotels & Rooms', hotelsSub: 'Compare hotels, view rooms and book your stay.',
+        foodsTitle: '🍛 Food & Local Dishes', foodsSub: 'Choose a local dish and place an order.',
+        facilitiesTitle: '🏦 Essential Facilities', facilitiesSub: 'Banks, ATMs, Hospitals, Bus Stations, Post Offices and Fuel Stations nearby.',
+        btnAll: 'All', btnCultural: '🏛️ Cultural', btnNatural: '🌿 Natural', btnOther: '📍 Other',
+        lblCultural: '🏛️ Cultural Tourist Places', lblNatural: '🌿 Natural Tourist Places', lblOther: '📍 Other Tourist Places',
+        typeCultural: '🏛️ Cultural', typeNatural: '🌿 Natural', typeOther: '📍 Other',
+        btnNavigate: '🧭 Navigate', btnViewRooms: '🛏️ View Rooms', btnHideRooms: '🔽 Hide Rooms', btnBookNow: '📅 Book Now', btnOrderNow: '🛒 Order Now',
+        noPlaces: 'No places found for', noHotels: 'No hotels found for', noFoods: 'No food items found for', noFacilities: 'No facilities found for'
+    },
+    ta: {
+        heroLogo: 'அம்பாறை சுற்றுலா', heroTagline: 'ஆராய்ந்து • அனுபவித்து • மகிழுங்கள்',
+        heroPrefix: 'அழகைக் கண்டறியுங்கள்',
+        heroSubtitle: 'தூய கடற்கரைகள், வளமான கலாச்சாரம், அற்புதமான வனவிலங்குகள் மற்றும் மறக்கமுடியாத அனுபவங்கள்.',
+        linkPlaces: '🏝️ இடங்கள்', linkHotels: '🏨 ஹோட்டல்கள் & அறைகள்', linkFoods: '🍛 உணவு', linkFacilities: '🏦 வசதிகள்', linkMap: '🗺️ முழு வரைபடம்',
+        lblPlaces: 'சுற்றுலா இடங்கள்', lblHotels: 'ஹோட்டல்கள்', lblRooms: 'அறைகள்', lblFoods: 'உணவுப் பொருட்கள்',
+        placesTitle: '🏝️ வகை வாரியாக சுற்றுலா இடங்கள்', placesSub: 'இந்த பகுதியின் ஒவ்வொரு ஈர்ப்பும் கலாச்சார, இயற்கை அல்லது பிற என வகைப்படுத்தப்பட்டுள்ளது.',
+        hotelsTitle: '🏨 ஹோட்டல்கள் & அறைகள்', hotelsSub: 'ஹோட்டல்களை ஒப்பிட்டு, அறைகளைப் பார்த்து முன்பதிவு செய்யுங்கள்.',
+        foodsTitle: '🍛 உணவு & உள்ளூர் உணவுகள்', foodsSub: 'உள்ளூர் உணவைத் தேர்ந்தெடுத்து ஆர்டர் செய்யுங்கள்.',
+        facilitiesTitle: '🏦 அத்தியாவசிய வசதிகள்', facilitiesSub: 'அருகிலுள்ள வங்கிகள், ஏடிஎம்கள், மருத்துவமனைகள், பஸ் நிலையங்கள், தபால் அலுவலகங்கள் மற்றும் எரிபொருள் நிலையங்கள்.',
+        btnAll: 'அனைத்தும்', btnCultural: '🏛️ கலாச்சாரம்', btnNatural: '🌿 இயற்கை', btnOther: '📍 பிற',
+        lblCultural: '🏛️ கலாச்சார சுற்றுலா இடங்கள்', lblNatural: '🌿 இயற்கை சுற்றுலா இடங்கள்', lblOther: '📍 பிற சுற்றுலா இடங்கள்',
+        typeCultural: '🏛️ கலாச்சாரம்', typeNatural: '🌿 இயற்கை', typeOther: '📍 பிற',
+        btnNavigate: '🧭 வழிகாட்டு', btnViewRooms: '🛏️ அறைகளைப் பார்', btnHideRooms: '🔽 அறைகளை மறை', btnBookNow: '📅 இப்போது முன்பதிவு', btnOrderNow: '🛒 இப்போது ஆர்டர்',
+        noPlaces: 'இடங்கள் எதுவும் இல்லை', noHotels: 'ஹோட்டல்கள் எதுவும் இல்லை', noFoods: 'உணவுகள் எதுவும் இல்லை', noFacilities: 'வசதிகள் எதுவும் இல்லை'
+    },
+    si: {
+        heroLogo: 'අම්පාර සංචාරක', heroTagline: 'ගවේෂණය • අත්දැකීම • රසවිඳීම',
+        heroPrefix: 'අම්පාරේ අලංකාරය සොයා යන්න',
+        heroSubtitle: 'පිරිසිදු වෙරළ, පොහොසත් සංස්කෘතිය, විස්මිත වන ජීවීන් සහ අමතක නොවන අත්දැකීම්.',
+        linkPlaces: '🏝️ ස්ථාන', linkHotels: '🏨 හෝටල් සහ කාමර', linkFoods: '🍛 ආහාර', linkFacilities: '🏦 පහසුකම්', linkMap: '🗺️ සම්පූර්ණ සිතියම',
+        lblPlaces: 'සංචාරක ස්ථාන', lblHotels: 'හෝටල්', lblRooms: 'කාමර', lblFoods: 'ආහාර භාණ්ඩ',
+        placesTitle: '🏝️ වර්ගය අනුව සංචාරක ස්ථාන', placesSub: 'මෙම ප්‍රදේශයේ සෑම ආකර්ෂණයක්ම සංස්කෘතික, ස්වාභාවික හෝ වෙනත් ලෙස හඳුනාගෙන ඇත.',
+        hotelsTitle: '🏨 හෝටල් සහ කාමර', hotelsSub: 'හෝටල් සංසන්දනය කර කාමර බලා වෙන්කරවා ගන්න.',
+        foodsTitle: '🍛 ආහාර සහ දේශීය කෑම', foodsSub: 'දේශීය කෑමක් තෝරා ඇණවුම් කරන්න.',
+        facilitiesTitle: '🏦 අත්‍යවශ්‍ය පහසුකම්', facilitiesSub: 'අවට ඇති බැංකු, ATM, රෝහල්, බස් නැවතුම්, තැපැල් කාර්යාල සහ ඉන්ධන ස්ථාන.',
+        btnAll: 'සියල්ල', btnCultural: '🏛️ සංස්කෘතික', btnNatural: '🌿 ස්වාභාවික', btnOther: '📍 වෙනත්',
+        lblCultural: '🏛️ සංස්කෘතික සංචාරක ස්ථාන', lblNatural: '🌿 ස්වාභාවික සංචාරක ස්ථාන', lblOther: '📍 වෙනත් සංචාරක ස්ථාන',
+        typeCultural: '🏛️ සංස්කෘතික', typeNatural: '🌿 ස්වාභාවික', typeOther: '📍 වෙනත්',
+        btnNavigate: '🧭 යන්න', btnViewRooms: '🛏️ කාමර බලන්න', btnHideRooms: '🔽 කාමර සඟවන්න', btnBookNow: '📅 දැන් වෙන්කරන්න', btnOrderNow: '🛒 දැන් ඇණවුම් කරන්න',
+        noPlaces: 'ස්ථාන නැත', noHotels: 'හෝටල් නැත', noFoods: 'ආහාර නැත', noFacilities: 'පහසුකම් නැත'
+    }
+};
+
+function T() { return uiText[currentLang] || uiText.en; }
+
+function translateStaticUI() {
+    const tr = T();
+    const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    set('heroLogoText', tr.heroLogo);
+    set('heroTagline', tr.heroTagline);
+    set('heroTitlePrefix', tr.heroPrefix);
+    set('townSubtitle', tr.heroSubtitle);
+    set('linkPlaces', tr.linkPlaces); set('linkHotels', tr.linkHotels); set('linkFoods', tr.linkFoods); set('linkFacilities', tr.linkFacilities); set('linkMap', tr.linkMap);
+    set('lblPlaces', tr.lblPlaces); set('lblHotels', tr.lblHotels); set('lblRooms', tr.lblRooms); set('lblFoods', tr.lblFoods);
+    set('placesTitle', tr.placesTitle); set('placesSub', tr.placesSub);
+    set('hotelsTitle', tr.hotelsTitle); set('hotelsSub', tr.hotelsSub);
+    set('foodsTitle', tr.foodsTitle); set('foodsSub', tr.foodsSub);
+    set('facilitiesTitle', tr.facilitiesTitle); set('facilitiesSub', tr.facilitiesSub);
+    set('btnAll', tr.btnAll); set('btnCultural', tr.btnCultural); set('btnNatural', tr.btnNatural); set('btnOther', tr.btnOther);
+    set('lblCultural', tr.lblCultural); set('lblNatural', tr.lblNatural); set('lblOther', tr.lblOther);
+}
+
+// ============================================================
+// ⭐ PLACE NAME AUTO-TRANSLATION
+// ============================================================
+const placeTypeSi = {
+    'Main Point Surf Break': 'ප්‍රධාන පොයින්ට් රළ කැඩෙන ස්ථානය',
+    'Public Library-and-park': 'පොදු පුස්තකාලය සහ උද්‍යානය',
+    'Paddy Field Viewpoint': 'කුඹුරු බිම් නැරඹුම් ස්ථානය',
+    'Lagoon Safari Point': 'කලපු සෆාරි ස්ථානය',
+    'Lagoon View Point': 'කලපු නැරඹුම් ස්ථානය',
+    'Kitulana National Park': 'කිතුලාන ජාතික උද්‍යානය',
+    'Fishing Harbour': 'ධීවර තොටුපළ',
+    'Central Market': 'මධ්‍ය වෙළඳපොල',
+    'Hindu Temple (Kovil)': 'හින්දු කෝවිල',
+    'Archaeological Site': 'පුරාවිද්‍යා ස්ථානය',
+    'Forest Hermitage': 'වන ආශ්‍රමය',
+    'Jumma Mosque': 'ජුම්මා මුස්ලිම් පල්ලිය',
+    'Church Site': 'පල්ලිය',
+    'Baby Point': 'බේබි පොයින්ට්',
+    'Whiskey Point': 'විස්කි පොයින්ට්',
+    'Peanut Farm Point': 'පීනට් ෆාම් පොයින්ට්',
+    'Elephant Rock': 'අලි පර්වතය',
+    'Raja Maha Viharaya': 'රාජ මහා විහාරය',
+    'Maha Viharaya': 'මහා විහාරය',
+    'Clock Tower': 'ඔරලෝසු කණුව',
+    'National Park': 'ජාතික උද්‍යානය',
+    'Samudraya': 'සමුද්‍රය',
+    'Hindu Temple': 'හින්දු කෝවිල',
+    'Harbour': 'තොටුපළ',
+    'Mosque': 'මුස්ලිම් පල්ලිය',
+    'Temple': 'පන්සල',
+    'Lagoon': 'කලපුව',
+    'Beach': 'වෙරළ',
+    'Point': 'පොයින්ට්'
+};
+
+const placeTypeTa = {
+    'Main Point Surf Break': 'மெயின் பாயின்ட் சர்ஃபிங் இடம்',
+    'Public Library-and-park': 'பொது நூலகம் மற்றும் பூங்கா',
+    'Paddy Field Viewpoint': 'நெல் வயல் காட்சி இடம்',
+    'Lagoon Safari Point': 'காயல் சஃபாரி இடம்',
+    'Lagoon View Point': 'காயல் காட்சி இடம்',
+    'Kitulana National Park': 'கிதுளான தேசிய பூங்கா',
+    'Fishing Harbour': 'மீன்பிடி துறைமுகம்',
+    'Central Market': 'மைய சந்தை',
+    'Hindu Temple (Kovil)': 'இந்து கோவில்',
+    'Archaeological Site': 'தொல்லியல் தளம்',
+    'Forest Hermitage': 'வனாசிரமம்',
+    'Jumma Mosque': 'ஜும்ஆ பள்ளிவாசல்',
+    'Church Site': 'தேவாலயம்',
+    'Baby Point': 'பேபி பாயின்ட்',
+    'Whiskey Point': 'விஸ்கி பாயின்ட்',
+    'Peanut Farm Point': 'பீனட் ஃபார்ம் பாயின்ட்',
+    'Elephant Rock': 'யானை பாறை',
+    'Raja Maha Viharaya': 'ராஜ மஹா விஹாரய',
+    'Maha Viharaya': 'மஹா விஹாரய',
+    'Clock Tower': 'கடிகார கோபுரம்',
+    'National Park': 'தேசிய பூங்கா',
+    'Samudraya': 'சமுத்திரா',
+    'Hindu Temple': 'இந்து கோவில்',
+    'Harbour': 'துறைமுகம்',
+    'Mosque': 'பள்ளிவாசல்',
+    'Temple': 'கோவில்',
+    'Lagoon': 'காயல்',
+    'Beach': 'கடற்கரை',
+    'Point': 'பாயின்ட்'
+};
+
+const townNameSi = {
+    "Ampara Town": "අම්පාර නගරය", "Akkaraipattu": "අක්කරෙයිපත්තුව",
+    "Kalmunai": "කල්මුනේ", "Sainthamaruthu": "සයින්දමරුදු",
+    "Nintavur": "නින්තවූර්", "Oluvil": "ඕලුවිල්", "Karaitivu": "කාරතිව්",
+    "Sammanthurai": "සම්මාන්තුරේ", "Addalaichenai": "අඩ්ඩාලච්චේන",
+    "Irakkamam": "ඉරක්කාමම්", "Lahugala": "ලාහුගල", "Panama": "පානම",
+    "Pottuvil": "පොතුවිල්", "Arugam Bay": "ආරුගම් බේ",
+    "Thirukkovil": "තිරුක්කෝවිල්", "Uhana": "උහන",
+    "Damana": "දමන", "Navithanveli": "නාවිදන්වෙලි"
+};
+
+const townNameTa = {
+    "Ampara Town": "அம்பாறை நகரம்", "Akkaraipattu": "அக்கரைப்பற்று",
+    "Kalmunai": "கல்முனை", "Sainthamaruthu": "சாய்ந்தமருது",
+    "Nintavur": "நிந்தவூர்", "Oluvil": "ஒலுவில்", "Karaitivu": "கரைதீவு",
+    "Sammanthurai": "சம்மாந்துறை", "Addalaichenai": "அட்டாளைச்சேனை",
+    "Irakkamam": "இறக்காமம்", "Lahugala": "லாகுகல", "Panama": "பனாமா",
+    "Pottuvil": "பொத்துவில்", "Arugam Bay": "ஆரூகம் பே",
+    "Thirukkovil": "திருக்கோவில்", "Uhana": "உஹன",
+    "Damana": "தமன", "Navithanveli": "நாவிதன்வெளி"
+};
+
+function translatePlaceName(englishName, lang) {
+    if (lang === 'en' || !englishName) return englishName;
+    let result = englishName;
+    const townMap = lang === 'si' ? townNameSi : townNameTa;
+    const typeMap = lang === 'si' ? placeTypeSi : placeTypeTa;
+    
+    for (const [eng, tr] of Object.entries(townMap)) {
+        if (result === eng) return tr;
+        if (result.startsWith(eng + ' ')) {
+            result = tr + result.substring(eng.length);
+            break;
+        }
+    }
+    
+    const sortedKeys = Object.keys(typeMap).sort((a, b) => b.length - a.length);
+    for (const eng of sortedKeys) {
+        if (result.includes(eng)) {
+            result = result.replace(eng, typeMap[eng]);
+        }
+    }
+    return result;
+}
+
+function getPlaceName(p) {
+    if (currentLang === 'en') return p.name;
+    if (currentLang === 'ta') return p.tamilName || translatePlaceName(p.name, 'ta');
+    if (currentLang === 'si') return p.sinhalaName || translatePlaceName(p.name, 'si');
+    return p.name;
+}
+
+// ============================================================
+// ⭐ Facilities Translation Maps
+// ============================================================
+const facilityNameTa = {
+    'HNB Bank': 'HNB வங்கி', "People's Bank": 'மக்கள் வங்கி', 'Bank of Ceylon': 'BOC வங்கி', 'Sampath Bank': 'சம்பத் வங்கி',
+    'HNB Bank ATM': 'HNB ஏடிஎம்', "People's Bank ATM": 'மக்கள் வங்கி ஏடிஎம்', 'Sampath Bank ATM': 'சம்பத் ஏடிஎம்', 'BOC ATM': 'BOC ஏடிஎம்',
+    'Base Hospital': 'அடிப்படை மருத்துவமனை', 'Bus Stand': 'பஸ் நிலையம்', 'Post Office': 'தபால் அலுவலகம்',
+    'Ceypetco Fuel Station': 'Ceypetco எரிபொருள் நிலையம்', 'IOC Fuel Station': 'IOC எரிபொருள் நிலையம்', 'Police Station': 'காவல் நிலையம்'
+};
+const facilityNameSi = {
+    'HNB Bank': 'HNB බැංකුව', "People's Bank": 'මහජන බැංකුව', 'Bank of Ceylon': 'BOC බැංකුව', 'Sampath Bank': 'සම්පත් බැංකුව',
+    'HNB Bank ATM': 'HNB ATM', "People's Bank ATM": 'මහජන බැංකු ATM', 'Sampath Bank ATM': 'සම්පත් ATM', 'BOC ATM': 'BOC ATM',
+    'Base Hospital': 'මූලික රෝහල', 'Bus Stand': 'බස් නැවතුම', 'Post Office': 'තැපැල් කාර්යාලය',
+    'Ceypetco Fuel Station': 'Ceypetco ඉන්ධන ස්ථානය', 'IOC Fuel Station': 'IOC ඉන්ධන ස්ථානය', 'Police Station': 'පොලිස් ස්ථානය'
+};
+const facilityTypeTa = {
+    'BANK': '🏦 வங்கி', 'ATM': '🏧 ஏடிஎம்', 'HOSPITAL': '🏥 மருத்துவமனை', 'BUS_STATION': '🚌 பஸ் நிலையம்',
+    'POST_OFFICE': '📮 தபால் அலுவலகம்', 'FUEL_STATION': '⛽ எரிபொருள் நிலையம்', 'POLICE_STATION': '🚔 காவல் நிலையம்'
+};
+const facilityTypeSi = {
+    'BANK': '🏦 බැංකුව', 'ATM': '🏧 ATM', 'HOSPITAL': '🏥 රෝහල', 'BUS_STATION': '🚌 බස් නැවතුම',
+    'POST_OFFICE': '📮 තැපැල් කාර්යාලය', 'FUEL_STATION': '⛽ ඉන්ධන ස්ථානය', 'POLICE_STATION': '🚔 පොලිස් ස්ථානය'
+};
+
+function getFacilityName(f) {
+    let baseName = f.name;
+    if (baseName.startsWith(town + ' ')) baseName = baseName.substring(town.length + 1).trim();
+    if (currentLang === 'ta' && facilityNameTa[baseName]) return facilityNameTa[baseName];
+    if (currentLang === 'si' && facilityNameSi[baseName]) return facilityNameSi[baseName];
+    return f.name;
+}
+function getFacilityType(f) {
+    if (currentLang === 'ta' && facilityTypeTa[f.type]) return facilityTypeTa[f.type];
+    if (currentLang === 'si' && facilityTypeSi[f.type]) return facilityTypeSi[f.type];
+    return f.type.replace('_', ' ');
+}
+
+// ============================================================
+// Town Images
+// ============================================================
+const townImages = {
+    "Ampara Town": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2073&auto=format&fit=crop",
+    "Akkaraipattu": "https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?q=80&w=2070&auto=format&fit=crop",
+    "Kalmunai": "https://images.unsplash.com/photo-1519046904884-53103b34b206?q=80&w=2070&auto=format&fit=crop",
+    "Sainthamaruthu": "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?q=80&w=2026&auto=format&fit=crop",
+    "Nintavur": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2073&auto=format&fit=crop", 
+    "Oluvil": "https://images.unsplash.com/photo-1519046904884-53103b34b206?q=80&w=2070&auto=format&fit=crop", 
+    "Karaitivu": "https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?q=80&w=2070&auto=format&fit=crop", 
+    "Sammanthurai": "https://images.unsplash.com/photo-1549366021-9f761d450615?q=80&w=2070&auto=format&fit=crop", 
+    "Addalaichenai": "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?q=80&w=2026&auto=format&fit=crop", 
+    "Irakkamam": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2073&auto=format&fit=crop", 
+    "Lahugala": "https://images.unsplash.com/photo-1549366021-9f761d450615?q=80&w=2070&auto=format&fit=crop", 
+    "Panama": "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?q=80&w=2070&auto=format&fit=crop", 
+    "Pottuvil": "https://images.unsplash.com/photo-1519046904884-53103b34b206?q=80&w=2070&auto=format&fit=crop", 
+    "Arugam Bay": "https://images.unsplash.com/photo-1502680390469-be75c86b636f?q=80&w=2070&auto=format&fit=crop", 
+    "Thirukkovil": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2073&auto=format&fit=crop", 
+    "Uhana": "https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=2070&auto=format&fit=crop", 
+    "Damana": "https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=2070&auto=format&fit=crop", 
+    "Navithanveli": "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?q=80&w=2026&auto=format&fit=crop" 
+};
+const defaultImage = "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2073&auto=format&fit=crop";
+
+window.hotelNames = {};
+window.hotelsData = {};
+window.allFoods = []; 
 
 async function loadTowns(){
- const r=await fetch('/api/places'); const places=await r.json(); const towns=[...new Set(places.map(p=>p.town).filter(Boolean))].sort();
- const s=document.getElementById('townSelect'); s.innerHTML=towns.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');
- if(towns.includes(town))s.value=town;else{town=towns[0]||'Pottuvil';s.value=town}
- s.onchange=()=>location.href='/town.html?town='+encodeURIComponent(s.value);
+ try {
+     const r=await fetch('/api/places'); const places=await r.json(); const towns=[...new Set(places.map(p=>p.town).filter(Boolean))].sort();
+     const s=document.getElementById('townSelect'); s.innerHTML=towns.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');
+     if(towns.includes(town))s.value=town;else{town=towns[0]||'Ampara Town';s.value=town}
+     s.onchange=()=>location.href='/town.html?town='+encodeURIComponent(s.value);
+ } catch(e) { console.log("Error loading towns", e); }
 }
 async function getJson(url){const r=await fetch(url);if(!r.ok)throw new Error('Request failed');return r.json()}
-async function createAiTripPlan(e){
- e.preventDefault();
- const result=document.getElementById('aiResult'), badges=document.getElementById('aiLiveBadges');
- result.style.display='block'; result.textContent='⏳ Checking live data and building your itinerary...'; badges.innerHTML='';
- const interests=[...document.querySelectorAll('input[name="aiInterest"]:checked')].map(x=>x.value);
- const body={town,origin:document.getElementById('aiOrigin').value,destination:document.getElementById('aiDestination').value,startDate:document.getElementById('aiDate').value||null,days:Number(document.getElementById('aiDays').value),travelers:Number(document.getElementById('aiTravelers').value),budget:document.getElementById('aiBudget').value,interests,foodPreference:document.getElementById('aiFood').value,transportPreference:document.getElementById('aiTransport').value,message:document.getElementById('aiMessage').value};
- try{const r=await fetch('/api/ai/trip-plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const x=await r.json();if(!r.ok)throw new Error(x.message||'Trip planner request failed');result.textContent=x.plan||'No itinerary returned.';const ds=x.dataStatus||{};badges.innerHTML=Object.entries(ds).filter(([k])=>['weather','googlePlaces','googleRoutes','transit','busTimetable'].includes(k)).map(([k,v])=>`<span class="live-badge ${String(v).toUpperCase().includes('LIVE')?'':'off'}">${esc(k)}: ${esc(v)}</span>`).join('');}
- catch(err){result.innerHTML='<div class="notice error">❌ '+esc(err.message||'Unable to create the live trip plan.')+'</div>';}
-}
 
-async function load(){
- document.getElementById('townTitle').textContent=town+' Tourism Dashboard'; document.getElementById('townSubtitle').textContent='Everything for '+town+' — places, hotels, rooms, food and bookings.';
- const [places,hotels,foods]=await Promise.all([getJson('/api/places?town='+encodeURIComponent(town)),getJson('/api/hotels?town='+encodeURIComponent(town)),getJson('/api/foods?town='+encodeURIComponent(town))]);
- pagePlaces=places; pageHotels=hotels; pageFoods=foods;
- let totalRooms=0;
- for(const h of hotels){try{const rs=await getJson('/api/rooms?hotelId='+h.id+'&availableOnly=false');totalRooms+=rs.length}catch(e){}}
- document.getElementById('placeCount').textContent=places.length;document.getElementById('hotelCount').textContent=hotels.length;document.getElementById('roomCount').textContent=totalRooms;document.getElementById('foodCount').textContent=foods.length;
- const typeOf=p=>{const t=(p.tourismType||'').toUpperCase();if(t==='CULTURAL'||t==='NATURAL'||t==='OTHER')return t;const c=(p.category||'').toLowerCase();if(['temple','mosque','church','museum','historical','heritage','archaeological','cultural','market','monument','religious','shrine','kovil'].includes(c))return 'CULTURAL';if(['beach','nature','wildlife','lake','lagoon','waterfall','forest','mountain','cave','river','reservoir','park','birdwatching','wetland','viewpoint','camping','surfing'].includes(c))return 'NATURAL';return 'OTHER'};
- const typeLabel=t=>t==='CULTURAL'?'🏛️ Cultural':t==='NATURAL'?'🌿 Natural':'📍 Other';
- const typeClass=t=>t==='CULTURAL'?'type-cultural':t==='NATURAL'?'type-natural':'type-other';
- document.getElementById('culturalCount').textContent=places.filter(p=>typeOf(p)==='CULTURAL').length;
- document.getElementById('naturalCount').textContent=places.filter(p=>typeOf(p)==='NATURAL').length;
- document.getElementById('otherCount').textContent=places.filter(p=>typeOf(p)==='OTHER').length;
- const renderPlaces=(filter='ALL')=>{const shown=filter==='ALL'?places:places.filter(p=>typeOf(p)===filter);document.getElementById('places').innerHTML=shown.length?shown.map(p=>{const t=typeOf(p);return `<article class="item place-card" id="place-card-${p.id}">${img(p.imageUrl,'🏝️')}<h3>${esc(p.name)}</h3><div class="tags"><span class="type-label ${typeClass(t)}">${typeLabel(t)}</span><span class="tag">${esc(p.category||'Tourist Place')}</span></div><p>${esc(p.descriptionEn||'Explore this tourist place in '+town+'.')}</p><p>⭐ ${p.rating??'Not rated'} · ${esc(p.openingHours||'Hours not listed')}</p><div class="nearby-strip">📍 Find hotels, rooms & restaurants near this place</div><div class="actions">${p.latitude!=null?`<a class="btn primary" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}">🧭 Navigate</a>`:''}<a class="btn" href="/map.html">🗺️ Map</a><button class="btn nearby-btn" data-action="nearby" data-place-id="${esc(p.id)}">🏨🍛 Nearby Stay & Food</button></div></article>`}).join(''):`<div class="empty">No ${filter==='ALL'?'tourist places':filter.toLowerCase()+' tourist places'} found for ${esc(town)}.</div>`};
- renderPlaces('ALL'); document.querySelectorAll('.type-btn').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.type-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderPlaces(btn.dataset.type)});
- document.getElementById('hotels').innerHTML=hotels.length?hotels.map(h=>`<article class="item">${img(h.imageUrl,'🏨')}<h3>${esc(h.name)}</h3><p>${esc(h.address||town)}</p><p>⭐ ${h.rating??'Not rated'}</p><p class="price">${money(h.pricePerNight)}</p><p>${esc(h.description||'Comfortable accommodation for your trip.')}</p><div class="actions">${h.latitude!=null?`<a class="btn" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${h.latitude},${h.longitude}">🧭 Navigate</a>`:''}<button class="btn" data-action="toggle-rooms" data-hotel-id="${esc(h.id)}">🛏️ View Rooms</button><button class="btn primary" data-action="book-hotel" data-hotel-id="${esc(h.id)}">📅 Book Now</button></div><div class="rooms" id="rooms-${h.id}"></div></article>`).join(''):`<div class="empty">No hotels found for ${esc(town)}.</div>`;
- document.getElementById('foods').innerHTML=foods.length?foods.map(f=>`<article class="item">${img(f.imageUrl,'🍛')}<h3>${esc(f.name)}</h3><div class="tags"><span class="tag">${esc(f.category||'Food')}</span>${f.vegetarian?'<span class="tag">Vegetarian</span>':''}</div><p><b>Outlet:</b> ${esc(f.restaurantName||'Local food outlet')}</p><p class="price">${foodMoney(f.price)}</p><p>${esc(f.description||'Local food available in '+town+'.')}</p><div class="actions"><button class="btn primary" data-action="order-food" data-food-id="${esc(f.id)}">🛒 Order Now</button>${f.contactNumber?`<a class="btn" href="tel:${esc(f.contactNumber)}">☎ Call</a>`:''}</div></article>`).join(''):`<div class="empty">No food items found for ${esc(town)}.</div>`;
-}
-async function openNearby(placeId,placeName){
- openModal('nearbyModal');
- const box=document.getElementById('nearbyContent');
- box.innerHTML='<div class="nearby-loading">🔎 Finding the closest hotels, rooms and restaurants…</div>';
- try{
-  const x=await getJson('/api/places/'+placeId+'/nearby?radiusKm=15&limit=5');
-  const fmtKm=v=>v<1?Math.round(v*1000)+' m':Number(v).toFixed(2)+' km';
-  const money=v=>v==null?'Price on request':'Rs. '+Number(v).toLocaleString()+' / night';
-  const hotels=x.hotels||[], foods=x.foods||[];
-  nearbyHotelsById=new Map(hotels.map(h=>[String(h.id),h]));
-  nearbyFoodsById=new Map(foods.map(f=>[String(f.id),f]));
-  const hotelHtml=hotels.length?hotels.map(h=>`<article class="nearby-card"><div class="nearby-card-head"><div><h4>🏨 ${esc(h.name)}</h4><div class="nearby-meta">${esc(h.address||h.town||'Nearby accommodation')}</div><div class="nearby-meta">⭐ ${h.rating??'Not rated'} · From ${money(h.pricePerNight)}</div></div><span class="distance-badge">${fmtKm(h.distanceKm)} away</span></div><div class="nearby-room"><b>🛏️ Rooms:</b> ${(h.rooms||[]).length? (h.rooms||[]).slice(0,3).map(r=>`${esc(r.roomType)} — ${r.pricePerNight==null?'Price on request':'Rs. '+Number(r.pricePerNight).toLocaleString()} · ${r.available?'Available':'Unavailable'}`).join('<br>'):'No rooms listed'}</div><div class="nearby-actions">${h.latitude!=null?`<a class="btn" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${h.latitude},${h.longitude}">🧭 Navigate</a>`:''}<button class="btn" data-action="toggle-rooms" data-hotel-id="${esc(h.id)}">🛏️ View All Rooms</button><button class="btn primary" data-action="book-nearby-hotel" data-hotel-id="${esc(h.id)}">📅 Book</button></div></article>`).join(''):'<div class="nearby-empty">No hotels with GPS coordinates found within 15 km.</div>';
-  const foodHtml=foods.length?foods.map(f=>`<article class="nearby-card"><div class="nearby-card-head"><div><h4>🍛 ${esc(f.restaurantName||'Local Restaurant')}</h4><div class="nearby-meta"><b>${esc(f.name)}</b> · ${esc(f.category||'Food')}</div><div class="nearby-meta">${f.price==null?'Price on request':'Rs. '+Number(f.price).toLocaleString()} ${f.vegetarian?'· 🌱 Vegetarian':''}</div></div><span class="distance-badge">${fmtKm(f.distanceKm)} away</span></div><p class="nearby-meta">${esc(f.description||'Local food available nearby.')}</p>${f.coordinateSource==='town-fallback'?'<span class="live-badge off">Approximate town location</span>':''}<div class="nearby-actions"><button class="btn primary" data-action="order-nearby-food" data-food-id="${esc(f.id)}">🛒 Order</button>${f.contactNumber?`<a class="btn" href="tel:${esc(f.contactNumber)}">☎ Call</a>`:''}${f.latitude!=null?`<a class="btn" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${f.latitude},${f.longitude}">🧭 Navigate</a>`:''}</div></article>`).join(''):'<div class="nearby-empty">No restaurants/food outlets with GPS coordinates found within 15 km.</div>';
-  box.innerHTML=`<div class="nearby-hero"><h2>📍 ${esc(placeName)}</h2><p>Nearby accommodation, rooms and local food within 15 km</p></div><div class="nearby-grid"><section class="nearby-panel"><h3>🏨 Nearby Hotels & Rooms <span class="tag">${x.hotelCount||0}</span></h3>${hotelHtml}</section><section class="nearby-panel"><h3>🍛 Nearby Restaurants & Food <span class="tag">${x.foodCount||0}</span></h3>${foodHtml}</section></div>`;
- }catch(err){box.innerHTML='<div class="notice error">❌ Unable to load nearby services. Please check the server and try again.</div>'}
+async function loadWeather() {
+    const container = document.getElementById('weatherContainer');
+    if(!container) return;
+    container.innerHTML = '<div style="padding:20px; text-align:center; color:#64748b;">⏳ Loading weather...</div>';
+
+    try {
+        const res = await fetch(`/api/weather?town=${encodeURIComponent(town)}`);
+        const data = await res.json();
+        if (data.status && data.status.includes('not configured')) {
+             container.innerHTML = `<div style="padding:20px; text-align:center; background:#fff; border-radius:12px; border:1px dashed #cbd5e1;"><h3 style="margin-top:0; color:#1e293b;">🌤️ Official Weather</h3><p style="color:#64748b; font-size:14px;">Live weather data is currently unavailable for <b>${esc(town)}</b>.</p></div>`;
+             return;
+        }
+        if (data.error) { container.innerHTML = `<div style="padding:20px; text-align:center; color:#b91c1c; background:#fff; border-radius:12px;">❌ Weather API Error: ${esc(data.error)}</div>`; return; }
+        const temp = data.main?.temp ?? '--'; const condition = data.weather?.[0]?.main ?? '--'; const windSpeed = data.wind?.speed ?? '--'; const rain = data.rain?.['1h'] ?? '0'; const placeName = data.name || town;
+        container.innerHTML = `<div style="padding:20px; background:#fff; border-radius:12px; box-shadow:0 4px 6px rgba(0,0,0,0.05); border:1px solid #e2e8f0;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;"><h3 style="margin:0; color:#1e293b;">🌤️ Weather in ${esc(placeName)}</h3><span style="font-size:12px; color:#0f766e; font-weight:600;">OPENWEATHERMAP</span></div><div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px;"><div style="background:#f8fafc; padding:15px; border-radius:10px; text-align:center;"><b style="font-size:22px; color:#0f766e;">${temp}°C</b><br><span style="font-size:12px; color:#64748b;">Temperature</span></div><div style="background:#f8fafc; padding:15px; border-radius:10px; text-align:center;"><b style="font-size:22px; color:#0f766e;">${condition}</b><br><span style="font-size:12px; color:#64748b;">Condition</span></div><div style="background:#f8fafc; padding:15px; border-radius:10px; text-align:center;"><b style="font-size:22px; color:#0f766e;">${rain} mm</b><br><span style="font-size:12px; color:#64748b;">Rainfall</span></div><div style="background:#f8fafc; padding:15px; border-radius:10px; text-align:center;"><b style="font-size:22px; color:#0f766e;">${windSpeed} m/s</b><br><span style="font-size:12px; color:#64748b;">Wind</span></div></div></div>`;
+    } catch(e) { container.innerHTML = `<div style="padding:20px; text-align:center; color:#b91c1c; background:#fff; border-radius:12px;">❌ Failed to connect to weather service.</div>`; }
 }
 
 async function toggleRooms(id,btn){
  const box=document.getElementById('rooms-'+id);
- const target=box || btn.closest('.nearby-card')?.querySelector('.nearby-all-rooms');
- if(target && target.style.display==='block'){target.style.display='none';btn.textContent=box?'🛏️ View Rooms':'🛏️ View All Rooms';return}
+ if(box.style.display==='block'){box.style.display='none';btn.textContent=T().btnViewRooms;return}
  try{
   const rooms=await getJson('/api/rooms?hotelId='+encodeURIComponent(id)+'&availableOnly=false');
-  const html=rooms.length?rooms.map(r=>`<div class="room"><div class="room-row"><b>${esc(r.roomType)}</b><span class="price">${r.pricePerNight==null?'Price on request':'Rs. '+Number(r.pricePerNight).toLocaleString()+' / night'}</span></div><small>👥 ${r.capacity||'-'} guests · ${r.available?'✅ Available':'❌ Not available'}</small><p>${esc(r.amenities||'Amenities not listed')}</p><button class="btn primary" ${r.available?'':'disabled'} data-action="book-room" data-hotel-id="${esc(id)}" data-room-id="${esc(r.id)}">📅 Book this room</button></div>`).join(''):'<div class="room">No rooms listed.</div>';
-  if(box){box.innerHTML=html;box.style.display='block';btn.textContent='🔽 Hide Rooms';}
-  else {
-   const card=btn.closest('.nearby-card');
-   if(!card) return;
-   const nearbyBox=document.createElement('div');
-   nearbyBox.className='nearby-all-rooms';
-   nearbyBox.innerHTML=html;
-   card.appendChild(nearbyBox);
-   btn.textContent='🔽 Hide All Rooms';
-  }
- }catch(err){
-  const card=btn.closest('.nearby-card');
-  if(card){const notice=document.createElement('div');notice.className='notice error';notice.textContent='Unable to load rooms right now.';card.appendChild(notice);}
- }
-}
-async function openBooking(hotelId,hotelName,roomId){
- openModal('bookingModal');document.getElementById('bookingHotelId').value=hotelId;document.getElementById('bookingHotelName').value=hotelName;document.getElementById('bookingResult').innerHTML='';
- if(!token()){document.getElementById('bookingNotice').innerHTML='Please <a href="/auth.html">login or register</a> before booking.';document.querySelector('#bookingForm button[type=submit]').disabled=true;return}
- document.getElementById('bookingNotice').textContent='You are ready to book. Choose dates and room.';document.querySelector('#bookingForm button[type=submit]').disabled=false;
- const rooms=await getJson('/api/rooms?hotelId='+hotelId+'&availableOnly=true'); const s=document.getElementById('bookingRoomId'); s.innerHTML=rooms.length?rooms.map(r=>`<option value="${r.id}" ${roomId==r.id?'selected':''}>${esc(r.roomType)} — LKR ${Number(r.pricePerNight||0).toLocaleString()}/night — ${r.capacity||'-'} guests</option>`).join(''):'<option value="">No available rooms</option>';
- const d=new Date();d.setDate(d.getDate()+1);document.getElementById('checkIn').min=d.toISOString().slice(0,10);document.getElementById('checkOut').min=d.toISOString().slice(0,10);
-}
-function resolveHotelName(hotelId){
- const id=String(hotelId);
- return nearbyHotelsById.get(id)?.name || pageHotels.find(h=>String(h.id)===id)?.name || 'Hotel';
-}
-function resolveFood(foodId){
- const id=String(foodId);
- return nearbyFoodsById.get(id) || pageFoods.find(f=>String(f.id)===id) || null;
+  const html=rooms.length?rooms.map(r=>`
+    <div class="room-card">
+      ${r.imageUrl ? `<img src="${esc(r.imageUrl)}" alt="${esc(r.roomType)}" style="width:100%; height:120px; object-fit:cover; border-radius:6px; margin-bottom:10px;" onerror="this.style.display='none'">` : ''}
+      <div style="display:flex; justify-content:space-between; align-items:center;"><b>${esc(r.roomType)}</b><span class="price">${r.pricePerNight==null?'Ask': 'Rs. '+Number(r.pricePerNight).toLocaleString()}</span></div>
+      <small>👥 ${r.capacity||'-'} guests · ${r.available?'✅ Available':'❌ Not available'}</small>
+      <p style="font-size:12px;margin:5px 0;">${esc(r.amenities||'No amenities listed')}</p>
+      <button class="btn primary" style="width:100%; margin-top:5px;" ${r.available?'':'disabled'} onclick="openBooking(${id}, ${r.id})">📅 Book this room</button>
+    </div>
+  `).join(''):'<div style="text-align:center; padding:10px;">No rooms listed.</div>';
+  box.innerHTML=html; box.style.display='block'; btn.textContent=T().btnHideRooms;
+ }catch(err){ box.innerHTML='<div class="notice error">Unable to load rooms.</div>'; box.style.display='block'; }
 }
 
-document.addEventListener('click',async e=>{
- const btn=e.target.closest('[data-action]'); if(!btn) return;
- const action=btn.dataset.action;
- if(action==='nearby'){
-   const p=pagePlaces.find(x=>String(x.id)===String(btn.dataset.placeId));
-   if(p) openNearby(p.id,p.name);
- }else if(action==='toggle-rooms'){
-   await toggleRooms(Number(btn.dataset.hotelId),btn);
- }else if(action==='book-hotel' || action==='book-nearby-hotel'){
-   const hotelId=Number(btn.dataset.hotelId);
-   openBooking(hotelId,resolveHotelName(hotelId));
- }else if(action==='book-room'){
-   const hotelId=Number(btn.dataset.hotelId), roomId=Number(btn.dataset.roomId);
-   openBooking(hotelId,resolveHotelName(hotelId),roomId);
- }else if(action==='order-food' || action==='order-nearby-food'){
-   const food=resolveFood(btn.dataset.foodId);
-   if(food) openFood({id:food.id,name:food.name});
-   else {
-     try {
-       const food=await getJson('/api/foods/'+encodeURIComponent(btn.dataset.foodId));
-       if(food?.id!=null) openFood({id:food.id,name:food.name});
-     } catch (_) {}
-   }
- }
-});
+async function openBooking(hotelId, roomId){
+ let hotelName = 'Hotel';
+ const h = window.hotelsData[hotelId];
+ if(h) { hotelName = h.name; if (currentLang === 'ta' && h.nameTa) hotelName = h.nameTa; else if (currentLang === 'si' && h.nameSi) hotelName = h.nameSi; }
+ document.getElementById('bookingModal').style.display='block';
+ document.getElementById('bookingHotelId').value=hotelId;
+ document.getElementById('bookingHotelName').value=hotelName;
+ document.getElementById('bookingResult').innerHTML='';
+ if(!token()){ document.getElementById('bookingNotice').innerHTML='⚠️ Please <a href="/auth.html" style="color:#0f766e; font-weight:bold; text-decoration:underline;">Login</a> or register before booking.'; document.querySelector('#bookingForm button[type=submit]').disabled=true; return; }
+ document.getElementById('bookingNotice').textContent='You are ready to book.';
+ document.querySelector('#bookingForm button[type=submit]').disabled=false;
+ const rooms=await getJson('/api/rooms?hotelId='+hotelId+'&availableOnly=true');
+ const s=document.getElementById('bookingRoomId');
+ s.innerHTML=rooms.length?rooms.map(r=>`<option value="${r.id}" ${roomId==r.id?'selected':''}>${esc(r.roomType)} — LKR ${Number(r.pricePerNight||0).toLocaleString()}</option>`).join(''):'<option value="">No available rooms</option>';
+ const d=new Date();d.setDate(d.getDate()+1);
+ document.getElementById('checkIn').min=d.toISOString().slice(0,10);
+ document.getElementById('checkOut').min=d.toISOString().slice(0,10);
+}
 
-document.getElementById('bookingForm').onsubmit=async e=>{e.preventDefault();const t=token();if(!t)return;const body={hotelId:Number(bookingHotelId.value),roomId:bookingRoomId.value?Number(bookingRoomId.value):null,guests:Number(bookingGuests.value),checkIn:checkIn.value,checkOut:checkOut.value};const r=await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify(body)});const el=document.getElementById('bookingResult');if(r.ok){el.innerHTML='<div class="notice success">✅ Booking confirmed successfully.</div>';e.target.reset()}else el.innerHTML='<div class="notice error">❌ Booking failed. Check your dates, room capacity and availability.</div>'};
-function openFood(f){document.getElementById('foodId').value=f.id;document.getElementById('foodName').value=f.name;document.getElementById('foodOrderResult').innerHTML='';openModal('foodModal')}
-document.getElementById('foodForm').onsubmit=async e=>{e.preventDefault();const body={foodItem:{id:Number(foodId.value)},customerName:customerName.value,phone:customerPhone.value,quantity:Number(foodQty.value),deliveryAddress:foodAddress.value};const r=await fetch('/api/food-orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const el=document.getElementById('foodOrderResult');if(r.ok){const x=await r.json();el.innerHTML='<div class="notice success">✅ Order #'+x.id+' confirmed. Total: LKR '+Number(x.totalPrice||0).toLocaleString()+'</div>';e.target.reset()}else el.innerHTML='<div class="notice error">❌ Could not place the food order. Please check your details.</div>'};
+function openFoodById(id) {
+    const f = window.allFoods.find(item => item.id === id);
+    if (!f) return;
+    let fName = f.name;
+    if (currentLang === 'ta' && f.nameTa) fName = f.nameTa;
+    else if (currentLang === 'si' && f.nameSi) fName = f.nameSi;
+    document.getElementById('foodId').value=f.id;
+    document.getElementById('foodName').value=fName;
+    document.getElementById('foodOrderResult').innerHTML='';
+    document.getElementById('foodModal').style.display='block';
+}
+
+async function createAiTripPlan(e){
+ e.preventDefault();
+ const result=document.getElementById('aiResult'), badges=document.getElementById('aiLiveBadges');
+ result.style.display='block'; result.textContent='⏳ Building your itinerary...'; badges.innerHTML='';
+ const interests=[...document.querySelectorAll('input[name="aiInterest"]:checked')].map(x=>x.value);
+ const body={town,origin:document.getElementById('aiOrigin').value,destination:document.getElementById('aiDestination').value,startDate:document.getElementById('aiDate').value||null,days:Number(document.getElementById('aiDays').value),travelers:Number(document.getElementById('aiTravelers').value),budget:document.getElementById('aiBudget').value,interests,foodPreference:document.getElementById('aiFood').value,transportPreference:document.getElementById('aiTransport').value,message:document.getElementById('aiMessage').value};
+ try{ const r=await fetch('/api/ai/trip-plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); const x=await r.json(); if(!r.ok)throw new Error(x.message||'Trip planner request failed'); result.textContent=x.plan||'No itinerary returned.'; }catch(err){ result.innerHTML='<div style="color:red;">❌ '+esc(err.message)+'</div>'; }
+}
+
+async function load(){
+ translateStaticUI();
+
+ const heroImg = document.getElementById('heroImage');
+ if (heroImg) { const newSrc = townImages[town] || defaultImage; heroImg.style.opacity = 0; setTimeout(() => { heroImg.src = newSrc; heroImg.style.opacity = 1; }, 300); }
+
+ const titleEl = document.getElementById('townTitle');
+ titleEl.innerHTML = `<span id="heroTitlePrefix">${T().heroPrefix}</span> <br><span style="color: #facc15;">${esc(town)}</span>`;
+ 
+ const heroElements = document.querySelectorAll('.animate-text');
+ heroElements.forEach(el => { el.style.animation = 'none'; el.offsetHeight; el.style.animation = null; });
+
+ document.getElementById('heroLocation').innerHTML = `📍 ${esc(town)}`;
+ 
+ try {
+     const [places,hotels,foods,facilities]=await Promise.all([
+         getJson('/api/places?town='+encodeURIComponent(town)),
+         getJson('/api/hotels?town='+encodeURIComponent(town)),
+         getJson('/api/foods?town='+encodeURIComponent(town)),
+         getJson('/api/facilities?town='+encodeURIComponent(town))
+     ]);
+     
+     window.hotelNames = {}; window.hotelsData = {};
+     hotels.forEach(h => { window.hotelNames[h.id] = h.name; window.hotelsData[h.id] = h; });
+     window.allFoods = foods; 
+
+     let totalRooms=0;
+     for(const h of hotels){try{const rs=await getJson('/api/rooms?hotelId='+h.id+'&availableOnly=false');totalRooms+=rs.length}catch(e){}}
+     
+     document.getElementById('placeCount').textContent=places.length;
+     document.getElementById('hotelCount').textContent=hotels.length;
+     document.getElementById('roomCount').textContent=totalRooms;
+     document.getElementById('foodCount').textContent=foods.length;
+     
+     const typeOf=p=>{const t=(p.tourismType||'').toUpperCase();if(t==='CULTURAL'||t==='NATURAL'||t==='OTHER')return t;const c=(p.category||'').toLowerCase();if(['temple','mosque','church','museum','historical','heritage','archaeological','cultural','market','monument','religious','shrine','kovil'].includes(c))return 'CULTURAL';if(['beach','nature','wildlife','lake','lagoon','waterfall','forest','mountain','cave','river','reservoir','park','birdwatching','wetland','viewpoint','camping','surfing'].includes(c))return 'NATURAL';return 'OTHER'};
+     
+     document.getElementById('culturalCount').textContent=places.filter(p=>typeOf(p)==='CULTURAL').length;
+     document.getElementById('naturalCount').textContent=places.filter(p=>typeOf(p)==='NATURAL').length;
+     document.getElementById('otherCount').textContent=places.filter(p=>typeOf(p)==='OTHER').length;
+     
+     const renderPlaces=(filter='ALL')=>{
+         const tr = T();
+         const shown=filter==='ALL'?places:places.filter(p=>typeOf(p)===filter);
+         document.getElementById('places').innerHTML=shown.length?shown.map(p=>{
+             const ty=typeOf(p);
+             const typeLabel=ty==='CULTURAL'?tr.typeCultural:ty==='NATURAL'?tr.typeNatural:tr.typeOther;
+             const typeClass=ty==='CULTURAL'?'type-cultural':ty==='NATURAL'?'type-natural':'type-other';
+             // ⭐ Auto-translated place name
+             const pName = getPlaceName(p);
+             const pDesc = (currentLang === 'ta' && p.descriptionTa) ? p.descriptionTa
+                         : (currentLang === 'si' && p.descriptionSi) ? p.descriptionSi
+                         : (p.descriptionEn || 'Explore this place.');
+             // ⭐ Added onclick="trackView(${p.id})" to the Navigate button
+             return `<article class="item">${img(p.imageUrl,'🏝️')}<h3>${esc(pName)}</h3><div class="tags"><span class="tag ${typeClass}">${typeLabel}</span><span class="tag">${esc(p.category||'Place')}</span></div><p>${esc(pDesc)}</p><p>⭐ ${p.rating??'N/A'} · ${esc(p.openingHours||'Open')}</p><div class="actions">${p.latitude!=null?`<a class="btn primary" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}" onclick="trackView(${p.id})">${tr.btnNavigate}</a>`:''}</div></article>`
+         }).join(''):`<div class="empty">${tr.noPlaces} ${esc(town)}.</div>`;
+     };
+     renderPlaces('ALL');
+     
+     document.querySelectorAll('.type-btn').forEach(btn=>btn.onclick=()=>{
+         document.querySelectorAll('.type-btn').forEach(b=>b.classList.remove('active'));
+         btn.classList.add('active');renderPlaces(btn.dataset.type)
+     });
+
+     document.getElementById('hotels').innerHTML=hotels.length?hotels.map(h=>{
+         const tr = T();
+         let hName = h.name; let hDesc = h.description || 'Comfortable stay.';
+         if (currentLang === 'ta' && h.nameTa) { hName = h.nameTa; hDesc = h.descriptionTa || hDesc; }
+         else if (currentLang === 'si' && h.nameSi) { hName = h.nameSi; hDesc = h.descriptionSi || hDesc; }
+         return `<article class="item">${img(h.imageUrl,'🏨')}<h3>${esc(hName)}</h3><p>${esc(h.address||town)}</p><p>⭐ ${h.rating??'N/A'}</p><p class="price">${money(h.pricePerNight)}</p><p>${esc(hDesc)}</p><div class="actions">${h.latitude!=null?`<a class="btn" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${h.latitude},${h.longitude}">${tr.btnNavigate}</a>`:''}<button class="btn" onclick="toggleRooms(${h.id}, this)">${tr.btnViewRooms}</button><button class="btn primary" onclick="openBooking(${h.id})">${tr.btnBookNow}</button></div><div id="rooms-${h.id}" style="display:none; margin-top:10px; border-top:1px solid #e2e8f0; padding-top:10px;"></div></article>`
+     }).join(''):`<div class="empty">${T().noHotels} ${esc(town)}.</div>`;
+     
+     document.getElementById('foods').innerHTML=foods.length?foods.map(f=>{
+         const tr = T();
+         let fName = f.name; let fDesc = f.description || 'Local food.';
+         if (currentLang === 'ta' && f.nameTa) { fName = f.nameTa; fDesc = f.descriptionTa || fDesc; }
+         else if (currentLang === 'si' && f.nameSi) { fName = f.nameSi; fDesc = f.descriptionSi || fDesc; }
+         return `<article class="item">${img(f.imageUrl,'🍛')}<h3>${esc(fName)}</h3><div class="tags"><span class="tag">${esc(f.category||'Food')}</span>${f.vegetarian?'<span class="tag">Vegetarian</span>':''}</div><p><b>Outlet:</b> ${esc(f.restaurantName||'Local Outlet')}</p><p class="price">${foodMoney(f.price)}</p><p>${esc(fDesc)}</p><div class="actions"><button class="btn primary" onclick="openFoodById(${f.id})">${tr.btnOrderNow}</button></div></article>`
+     }).join(''):`<div class="empty">${T().noFoods} ${esc(town)}.</div>`;
+
+     const getFacilityIcon = (type) => { const m={BANK:'🏦',ATM:'🏧',HOSPITAL:'🏥',BUS_STATION:'🚌',POST_OFFICE:'📮',FUEL_STATION:'⛽',POLICE_STATION:'🚔'}; return m[type]||'📍'; };
+
+     document.getElementById('facilities').innerHTML = facilities.length ? facilities.map(f => {
+         const tr = T();
+         return `<article class="item"><div class="thumb">${f.imageUrl ? `<img src="${esc(f.imageUrl)}" alt="${esc(f.name)}" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=500&q=80'">` : `<span style="font-size:48px; color:#0f766e;">${getFacilityIcon(f.type)}</span>`}</div><h3>${esc(getFacilityName(f))}</h3><div class="tags"><span class="tag">${esc(getFacilityType(f))}</span></div><p>${esc(f.address || town)}</p>${f.contactNumber ? `<p>☎ ${esc(f.contactNumber)}</p>` : ''}<div class="actions">${f.latitude != null ? `<a class="btn primary" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${f.latitude},${f.longitude}">${tr.btnNavigate}</a>` : ''}</div></article>`;
+     }).join('') : `<div class="empty">${T().noFacilities} ${esc(town)}.</div>`;
+     
+ } catch (e) { console.error("Error loading data", e); }
+
+ await loadWeather();
+}
+
+document.getElementById('bookingForm').onsubmit=async e=>{
+ e.preventDefault(); const tk=token(); if(!tk) { document.getElementById('bookingResult').innerHTML='<div class="notice error">❌ You must be logged in to book.</div>'; return; }
+ const body={hotelId:Number(document.getElementById('bookingHotelId').value),roomId:document.getElementById('bookingRoomId').value?Number(document.getElementById('bookingRoomId').value):null,guests:Number(document.getElementById('bookingGuests').value),checkIn:document.getElementById('checkIn').value,checkOut:document.getElementById('checkOut').value};
+ const el=document.getElementById('bookingResult'); el.innerHTML = '<div class="notice">⏳ Processing your booking...</div>';
+ try {
+     const r=await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},body:JSON.stringify(body)});
+     if(r.status === 403) { el.innerHTML='<div class="notice error">❌ Session expired. Please <a href="/auth.html" style="font-weight:bold; color:red;">Login</a> again.</div>'; localStorage.removeItem('token'); return; }
+     if(r.status === 409) { el.innerHTML='<div class="notice error">❌ Sorry, this room is already booked for these dates.</div>'; return; }
+     if(r.ok){ el.innerHTML='<div class="notice success">✅ Booking confirmed successfully!</div>'; e.target.reset(); setTimeout(() => { document.getElementById('bookingModal').style.display='none'; }, 2000); }
+     else { el.innerHTML='<div class="notice error">❌ Booking failed.</div>'; }
+ } catch(err) { el.innerHTML='<div class="notice error">❌ Network error.</div>'; }
+};
+
+document.getElementById('foodForm').onsubmit=async e=>{
+ e.preventDefault();
+ const body={foodItem:{id:Number(document.getElementById('foodId').value)},customerName:document.getElementById('customerName').value,phone:document.getElementById('customerPhone').value,quantity:Number(document.getElementById('foodQty').value),deliveryAddress:document.getElementById('foodAddress').value};
+ const r=await fetch('/api/food-orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const el=document.getElementById('foodOrderResult');
+ if(r.ok){const x=await r.json();el.innerHTML='<div class="notice success">✅ Order #'+x.id+' confirmed. Total: LKR '+Number(x.totalPrice||0).toLocaleString()+'</div>';e.target.reset()}
+ else el.innerHTML='<div class="notice error">❌ Could not place the food order.</div>';
+};
+
 document.getElementById('aiPlanForm').onsubmit=createAiTripPlan;
-(async()=>{try{await loadTowns();await load()}catch(e){console.error(e);document.querySelector('main').insertAdjacentHTML('beforeend','<div class="notice error">Unable to load town data. Please check the server.</div>')}})();
-</script>
-<script>
-(function(){
-  const form=document.getElementById('busLiveForm'); if(!form) return;
-  const town=new URLSearchParams(location.search).get('town')||'';
-  const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-  const status=document.getElementById('busLiveStatus'), results=document.getElementById('busLiveResults');
-  form.addEventListener('submit',async e=>{
-    e.preventDefault(); results.innerHTML='<div class="card"><p>Refreshing timetable…</p></div>';
-    try{
-      const p=new URLSearchParams({origin:document.getElementById('busOrigin').value,destination:document.getElementById('busDestination').value,town});
-      const r=await fetch('/api/transport/bus-live?'+p.toString()); const x=await r.json();
-      status.innerHTML=`<span class="live-badge">${esc(x.source||'Bus timetable sources')}: ${esc(x.status||'UNKNOWN')}</span><span class="live-badge off">Scheduled — not live GPS</span>`;
-      const rows=x.routes||[];
-      results.innerHTML=rows.length?rows.slice(0,60).map(b=>`<article class="card"><div class="live-badges"><span class="live-badge">${esc(b.source||'Timetable source')}</span><span class="live-badge off">Scheduled</span></div><h3>🚌 ${esc(b.origin||'')} → ${esc(b.destination||'')}</h3><p><strong>Departure:</strong> ${esc(b.departure||'')}</p>${b.arrival?`<p><strong>Arrival:</strong> ${esc(b.arrival)}</p>`:''}<p><strong>Route:</strong> ${esc(b.arrivalOrRoute||'')}</p>${b.operator?`<p><strong>Operator / Bus:</strong> ${esc(b.operator)}</p>`:''}${b.busNumber&&b.busNumber!==b.operator?`<p><strong>Bus:</strong> ${esc(b.busNumber)}</p>`:''}<a class="btn secondary" href="${esc(b.sourceUrl||'https://bustimetable.lk/') }" target="_blank" rel="noopener">View source</a></article>`).join(''):'<div class="card"><p>No matching published timetable was found. Please check both timetable sources.</p></div>';
-    }catch(err){status.innerHTML='<span class="live-badge off">SOURCE_UNAVAILABLE</span>';results.innerHTML='<div class="card"><p>Could not refresh the timetable right now.</p></div>';}
-  });
+
+(async function(){
+    const form=document.getElementById('busLiveForm'); if(!form) return;
+    const status=document.getElementById('busLiveStatus'), results=document.getElementById('busLiveResults');
+    form.addEventListener('submit',async e=>{
+        e.preventDefault(); results.innerHTML='<div class="item" style="grid-column:1/-1;text-align:center;">Refreshing timetable…</div>';
+        try{
+            const p=new URLSearchParams({origin:document.getElementById('busOrigin').value,destination:document.getElementById('busDestination').value,town:town});
+            const r=await fetch('/api/transport/bus-live?'+p.toString()); const x=await r.json();
+            status.innerHTML=`<span class="live-badge">${esc(x.source||'Bus timetable sources')}: ${esc(x.status||'UNKNOWN')}</span><span class="live-badge off">Scheduled — not live GPS</span>`;
+            const rows=x.routes||[];
+            results.innerHTML=rows.length?rows.slice(0,60).map(b=>`<article class="item"><h3>🚌 ${esc(b.origin||'')} → ${esc(b.destination||'')}</h3><p><strong>Departure:</strong> ${esc(b.departure||'')}</p>${b.arrival?`<p><strong>Arrival:</strong> ${esc(b.arrival)}</p>`:''}<p><strong>Route:</strong> ${esc(b.arrivalOrRoute||'')}</p>${b.operator?`<p><strong>Operator:</strong> ${esc(b.operator)}</p>`:''}</article>`).join(''):'<div class="item" style="grid-column:1/-1;">No matching published timetable was found.</div>';
+        }catch(err){status.innerHTML='<span class="live-badge off">SOURCE_UNAVAILABLE</span>';results.innerHTML='<div class="item" style="grid-column:1/-1;">Could not refresh the timetable right now.</div>';}
+    });
 })();
+
+window.onclick=e=>{if(e.target.classList.contains('modal'))e.target.style.display='none'};
+
+(async()=>{await loadTowns(); await load();})();
 </script>
 <script src="/js/ui-enhancements.js"></script>
+<script src="/js/auth-nav.js"></script>
 </body></html>

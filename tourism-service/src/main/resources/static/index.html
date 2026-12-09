@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -7,6 +7,12 @@
 <link rel="stylesheet" href="/css/app.css">
 <link rel="stylesheet" href="/css/redesign.css">
 <style>
+/* ⭐ இந்த வரியைச் சேர்த்துள்ளேன் - இது அந்த 🌴 எமோஜியை மறைக்கும் */
+.brand::before, .brand::after, #app-nav::before, #app-nav::after, .nav-links::before, .nav-links::after { 
+    content: none !important; 
+    display: none !important; 
+}
+
 .home-shell{max-width:1100px;margin:auto;padding:18px}
 .home-hero{background:linear-gradient(135deg,var(--brand),#134e4a 70%,#0b5a54);color:#fff;border-radius:22px;padding:40px 28px;box-shadow:0 10px 30px rgba(15,118,110,.08);position:relative;overflow:hidden;text-align:center}
 .home-hero:after{content:'✈';position:absolute;right:28px;bottom:-16px;font-size:130px;opacity:.08}
@@ -34,31 +40,37 @@
     <a class="home-card" href="/map.html">
       <span class="icon">🗺️</span>
       <b data-i18n="nav.places">Explore the Map</b>
-      <span>Interactive map, search &amp; navigation</span>
+      <span data-i18n="home.mapDesc">Interactive map, search &amp; navigation</span>
     </a>
     <a class="home-card" href="/town.html?town=Pottuvil">
       <span class="icon">🏝️</span>
       <b data-i18n="nav.townGuide">Town Guide</b>
-      <span>Places, hotels, rooms &amp; food by town</span>
+      <span data-i18n="home.townDesc">Places, hotels, rooms &amp; food by town</span>
     </a>
     <a class="home-card" href="/events.html">
       <span class="icon">📅</span>
       <b data-i18n="nav.events">Events</b>
-      <span>Festivals and upcoming events</span>
+      <span data-i18n="home.eventsDesc">Festivals and upcoming events</span>
     </a>
     <a class="home-card" href="/auth.html">
       <span class="icon">👤</span>
       <b data-i18n="nav.login">Login / Register</b>
-      <span>Sign in to book &amp; save favourites</span>
+      <span data-i18n="home.loginDesc">Sign in to book &amp; save favourites</span>
     </a>
   </section>
 </main>
+
+<!-- ஸ்கிரிப்ட்ஸ் மட்டும் -->
 <script src="/js/common.js"></script>
 <script src="/js/ui-enhancements.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-    if (window.AmparaCommon) window.AmparaCommon.renderNav('/index.html');
+    if (window.AmparaCommon) {
+        window.AmparaCommon.renderNav('/index.html');
+    }
   });
 </script>
+<!-- ⭐ auth-nav.js மட்டும் தான் லாகின் பட்டன்களைச் சேர்க்கும் -->
+<script src="/js/auth-nav.js"></script>
 </body>
 </html>
