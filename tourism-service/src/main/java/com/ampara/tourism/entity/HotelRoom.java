@@ -10,6 +10,7 @@ public class HotelRoom {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "hotel_id")
+    @com.fasterxml.jackson.annotation.JsonIgnore
     private Hotel hotel;
 
     @Column(nullable = false)
@@ -18,6 +19,7 @@ public class HotelRoom {
     private Integer capacity;
     private Boolean available = true;
     private String amenities;
+    @Column(length = 1000)
     private String imageUrl;
 
     public HotelRoom() {}

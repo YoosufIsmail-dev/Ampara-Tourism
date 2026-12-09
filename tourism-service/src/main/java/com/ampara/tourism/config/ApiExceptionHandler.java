@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.servlet.resource.NoResourceFoundException; // ✅ புதிதாக சேர்க்கப்பட்டது
 
 import java.time.Instant;
 import java.util.LinkedHashMap;
@@ -31,6 +32,14 @@ public class ApiExceptionHandler {
         Map<String, Object> body = base(HttpStatus.BAD_REQUEST);
         body.put("message", "Invalid request parameters");
         return ResponseEntity.badRequest().body(body);
+    }
+
+  
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<Map<String, Object>> handleNotFound(NoResourceFoundException ex) {
+        Map<String, Object> body = base(HttpStatus.NOT_FOUND);
+        body.put("message", "Resource not found");
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
     }
 
     @ExceptionHandler(Exception.class)

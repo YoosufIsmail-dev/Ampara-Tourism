@@ -30,7 +30,7 @@ public class Attraction {
 
     private Integer suggestedDurationDays;
 
-    @ElementCollection
+    @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "attraction_activity", joinColumns = @JoinColumn(name = "attraction_id"))
     @Column(name = "activity")
     private List<String> activities = new ArrayList<>();

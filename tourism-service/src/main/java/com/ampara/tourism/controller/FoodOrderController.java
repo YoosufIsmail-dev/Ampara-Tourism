@@ -5,7 +5,10 @@ import com.ampara.tourism.entity.FoodOrder;
 import com.ampara.tourism.repository.FoodItemRepository;
 import com.ampara.tourism.repository.FoodOrderRepository;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/food-orders")
@@ -32,5 +35,12 @@ public class FoodOrderController {
         request.setTotalPrice((item.getPrice() == null ? 0 : item.getPrice()) * request.getQuantity());
         request.setStatus("CONFIRMED");
         return ResponseEntity.ok(orderRepository.save(request));
+    }
+
+    @GetMapping
+    @Transactional(readOnly = true)
+    public List<FoodOrder> getAllOrders() {
+        // ⭐ இங்கே findAllWithFoodItem() பயன்படுத்தப்பட்டுள்ளது
+        return orderRepository.findAllWithFoodItem();
     }
 }

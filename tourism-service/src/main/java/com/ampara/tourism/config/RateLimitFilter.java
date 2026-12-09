@@ -15,13 +15,9 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/**
- * Lightweight per-instance rate limiter. It protects public APIs from accidental
- * request storms. In a multi-instance deployment, keep a WAF/CDN rate limit in
- * front of the service as the global enforcement layer.
- */
 @Component
 public class RateLimitFilter extends OncePerRequestFilter {
+
     private final int requestsPerMinute;
     private final int authRequestsPerMinute;
     private final Map<String, Window> windows = new ConcurrentHashMap<>();
@@ -70,9 +66,11 @@ public class RateLimitFilter extends OncePerRequestFilter {
     }
 
     private String clientKey(HttpServletRequest request) {
-        String forwarded = request.getHeader("X-Forwarded-For");
-        if (forwarded != null && !forwarded.isBlank()) return forwarded.split(",")[0].trim();
-        return request.getRemoteAddr() == null ? "unknown" : request.getRemoteAddr();
+        // X-Forwarded-For-ஐ நேரடியாக நம்ப வேண்டாம்.
+        // server.forward-headers-strategy=NATIVE அமைத்தால்
+        // Tomcat தானாகவே சரியான client IP-ஐத் திருப்பும்.
+        String remote = request.getRemoteAddr();
+        return remote == null ? "unknown" : remote;
     }
 
     private static final class Window {

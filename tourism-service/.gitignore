@@ -8,3 +8,17 @@ target/
 .vscode/
 .idea/
 *.log
+
+# Firebase credentials
+firebase-key.json
+firebase-key-base64.txt
+serviceAccountKey.json
+
+key.b64
+*.b64
+
+# Runtime data / logs
+data/
+*.log
+startup-error.txt
+*.backup

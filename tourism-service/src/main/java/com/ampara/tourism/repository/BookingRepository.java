@@ -19,4 +19,8 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
                                      @Param("checkIn") LocalDate checkIn,
                                      @Param("checkOut") LocalDate checkOut,
                                      @Param("status") BookingStatus status);
+
+
+    @Query("SELECT b FROM Booking b LEFT JOIN FETCH b.user LEFT JOIN FETCH b.hotel LEFT JOIN FETCH b.room ORDER BY b.id DESC")
+    List<Booking> findAllWithDetails();
 }

@@ -28,10 +28,9 @@ public class TouristPlace {
     @Column(length = 1000)
     private String descriptionSi;
 
-    private String category; // Beach, Temple, Mosque, Church, Museum, Nature, Wildlife, Lake, Lagoon, Waterfall, Camping, Surfing, Historical, Harbour
+    private String category; 
 
-    /** High-level tourism classification used by the town dashboard. */
-    private String tourismType; // CULTURAL, NATURAL, OTHER
+    private String tourismType; 
 
     private Double latitude;
     private Double longitude;
@@ -43,11 +42,13 @@ public class TouristPlace {
     private String entryFee;
     private String contactNumber;
     private String website;
+    
+    @Column(length = 1000)
     private String imageUrl;
 
     private Double rating;
 
-    @ElementCollection
+    @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "place_activity", joinColumns = @JoinColumn(name = "place_id"))
     @Column(name = "activity")
     private List<String> activities = new ArrayList<>();
@@ -78,7 +79,6 @@ public class TouristPlace {
     public String getDescriptionSi() { return descriptionSi; }
     public void setDescriptionSi(String descriptionSi) { this.descriptionSi = descriptionSi; }
 
-    /** Returns the name in the requested language ("ta"/"si"/"en"), falling back to English if missing. */
     public String getLocalizedName(String lang) {
         if (lang == null) return name;
         return switch (lang.toLowerCase()) {
@@ -88,7 +88,6 @@ public class TouristPlace {
         };
     }
 
-    /** Returns the description in the requested language ("ta"/"si"/"en"), falling back to English if missing. */
     public String getLocalizedDescription(String lang) {
         if (lang == null) return descriptionEn;
         return switch (lang.toLowerCase()) {
@@ -97,13 +96,10 @@ public class TouristPlace {
             default -> descriptionEn;
         };
     }
+    
     public String getCategory() { return category; }
     public void setCategory(String category) { this.category = category; }
 
-    /**
-     * Returns the high-level tourism type. Existing records without a stored
-     * value are classified automatically from their category.
-     */
     public String getTourismType() {
         if (tourismType != null && !tourismType.isBlank()) return tourismType;
         if (category == null) return "OTHER";

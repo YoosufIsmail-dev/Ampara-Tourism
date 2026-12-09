@@ -35,6 +35,9 @@ public class WeatherService {
     }
 
     public Map<String, Object> getCurrentWeather(String place) {
+        // ✅ Debug: API Key லோட் ஆகிறதா என்று பார்க்க
+        System.out.println("DEBUG WEATHER KEY: [" + apiKey + "]"); 
+
         if (apiKey == null || apiKey.isBlank()) {
             return Map.of(
                     "place", place,
@@ -54,6 +57,9 @@ public class WeatherService {
     }
 
     public Map<String, Object> getForecast(String place) {
+        // ✅ Debug: API Key லோட் ஆகிறதா என்று பார்க்க
+        System.out.println("DEBUG WEATHER KEY (Forecast): [" + apiKey + "]"); 
+        
         if (apiKey == null || apiKey.isBlank()) {
             return Map.of("place", place, "status", "weather API key not configured");
         }

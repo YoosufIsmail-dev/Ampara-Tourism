@@ -3,6 +3,7 @@ package com.ampara.tourism.controller;
 import com.cloudinary.Cloudinary;
 import com.cloudinary.utils.ObjectUtils;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -15,6 +16,11 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/images")
+@ConditionalOnProperty(
+        name = "app.cloudinary.enabled",
+        havingValue = "true",
+        matchIfMissing = true
+)
 public class ImageUploadController {
 
     private final Cloudinary cloudinary;
